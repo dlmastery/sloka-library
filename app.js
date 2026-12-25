@@ -470,6 +470,7 @@ function renderWatch(video) {
   if (src) {
     const iframe = element('iframe', 'player');
     iframe.title = video.t;
+    if (!video.y) iframe.setAttribute('credentialless', ''); // Drive plays as for any visitor, whatever Google accounts are signed in
     iframe.src = src;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
@@ -482,11 +483,16 @@ function renderWatch(video) {
 
   const help = element('p', 'player-help');
   if (video.d && !video.y) {
-    const direct = element('a', '', 'Open it in Google Drive');
-    direct.href = 'https://drive.google.com/file/d/' + encodeURIComponent(video.d) + '/view';
-    direct.target = '_blank';
-    direct.rel = 'noopener';
-    help.append('The first start can take about 10 seconds. If it does not play: ', direct, '.');
+    const pop = button('button secondary');
+    pop.append(icon('play'), element('span', '', 'Play in a window'));
+    pop.addEventListener('click', () => {
+      const w = video.k === 'short' ? 480 : Math.min(1120, screen.availWidth - 80);
+      const h = video.k === 'short' ? Math.min(860, screen.availHeight - 80) : Math.round(w * 9 / 16) + 20;
+      const url = 'https://drive.google.com/file/d/' + encodeURIComponent(video.d) + '/preview';
+      const left = Math.round((screen.availWidth - w) / 2), top = Math.round((screen.availHeight - h) / 2);
+      if (!window.open(url, 'sloka-player', `popup,width=${w},height=${h},left=${left},top=${top}`)) location.href = url;
+    });
+    help.append(element('span', '', 'The first start can take about 10 seconds. Not playing here?'), pop);
   }
 
   const info = element('header', 'watch-info');
