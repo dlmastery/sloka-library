@@ -206,6 +206,7 @@ function telugu(tag, className, value) {
 
 function thumbnailURL(video) {
   if (video.y) return 'https://i.ytimg.com/vi/' + encodeURIComponent(video.y) + '/hqdefault.jpg';
+  if (video.p) return 'thumbs/' + encodeURIComponent(video.id) + '.jpg';
   if (video.d) return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(video.d) + '&sz=w640';
   return '';
 }
