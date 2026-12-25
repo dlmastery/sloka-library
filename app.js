@@ -435,6 +435,33 @@ function relatedVideos(video) {
   return [...new Set([...sameDeity, ...sameCollection, ...candidates])].slice(0, 12);
 }
 
+// Google Drive's player needs some seconds and starts on a black frame. Until it plays, the clear picture stays on top.
+// Once the player is ready the picture lets the tap through, so one tap starts the video.
+function coverWhileLoading(stage, iframe, video) {
+  const cover = element('div', 'player-cover');
+  const image = element('img');
+  image.src = thumbnailURL(video);
+  image.alt = '';
+  const label = element('span', 'player-cover-label', 'Loading the video');
+  label.setAttribute('role', 'status');
+  cover.append(image, element('span', 'player-cover-play'), label);
+  stage.append(cover);
+  const ready = () => {
+    cover.classList.add('ready');
+    label.textContent = 'Tap to play';
+  };
+  iframe.addEventListener('load', () => setTimeout(ready, 3500), { once: true });
+  setTimeout(ready, 15000);
+  const watch = setInterval(() => {
+    if (!cover.isConnected) return clearInterval(watch);
+    if (document.activeElement === iframe) {
+      clearInterval(watch);
+      cover.classList.add('gone');
+      setTimeout(() => cover.remove(), 900);
+    }
+  }, 150);
+}
+
 function renderWatch(video) {
   const layout = element('div', 'watch-layout');
   const primary = element('article', 'watch-primary');
@@ -448,8 +475,18 @@ function renderWatch(video) {
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
     stage.append(iframe);
+    if (!video.y) coverWhileLoading(stage, iframe, video);
   } else {
     stage.append(element('p', 'player-unavailable', 'This video has no playback link.'));
+  }
+
+  const help = element('p', 'player-help');
+  if (video.d && !video.y) {
+    const direct = element('a', '', 'Open it in Google Drive');
+    direct.href = 'https://drive.google.com/file/d/' + encodeURIComponent(video.d) + '/view';
+    direct.target = '_blank';
+    direct.rel = 'noopener';
+    help.append('The first start can take about 10 seconds. If it does not play: ', direct, '.');
   }
 
   const info = element('header', 'watch-info');
@@ -489,7 +526,7 @@ function renderWatch(video) {
   });
   actions.append(copy, save);
 
-  primary.append(stage, info, actions, status);
+  primary.append(stage, ...(help.childNodes.length ? [help] : []), info, actions, status);
   const key = prayerKey(video.id);
   const alternative = key && videos.find(item => item.k !== video.k && prayerKey(item.id) === key);
   if (alternative) {
