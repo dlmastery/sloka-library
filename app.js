@@ -1,668 +1,87 @@
-'use strict';
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),enc=encodeURIComponent,main=$('#main'),root=document.documentElement;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sloka-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sloka-'+k,JSON.stringify(v))}catch{}}};
+const base=v=>v.n?v.id:v.id.replace(/-[sv]$/,''),byId=new Map(VIDEOS.map(v=>[v.id,v])),dt=k=>DEITIES[k]||{en:k,te:'',c:'#a5241c',f:28},len=s=>s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
+// one entry for each prayer; its Short and full video belong together
+const PRAYERS=[];{const m=new Map();for(const v of VIDEOS){const b=base(v);if(!m.has(b)){const p={b,v:{}};m.set(b,p);PRAYERS.push(p)}const p=m.get(b);p.v[v.k]=v;p.x??=v}}
+const pBy=new Map(PRAYERS.map(p=>[p.b,p])),pick=p=>p.v.short||p.v.video;
+// the description, taken apart into its sections
+const H={'Phonetic Reading (Telugu)':'tl','Meaning (భావం)':'mt','Spiritual Essence (సారాంశం)':'es','Meaning in English':'me','Why Chant This Daily':'why','How and When to Chant (as tradition describes it)':'how','What Regular Chanting Is Said to Bring':'gain','జపించే విధానం':'how_te','Names and meanings':'names'},memo=new Map();
+function parts(v){if(memo.has(v.id))return memo.get(v.id);const o={sa:'',ia:''};let k='';for(const l of v.x.split('\n')){const t=l.trim();if(H[t]){k=H[t];o[k]='';continue}if(/^(Chanting:|Sanskrit chanting|\*)/.test(t)){k='';continue}if(k)o[k]+=t+'\n';else if(/[\u0900-\u097f]/.test(t))o.sa+=t+'\n';else if(/[āīūṛṃḥṇṣśṭḍñṅ|]/.test(t)&&/^[a-zāīūṛṃḥṇṣśṭḍñṅ]/i.test(t))o.ia+=t+'\n'}for(const q in o)o[q]=q==='names'?o[q].trim():o[q].trim().replace(/ +([।॥|]+)/g,'\u00a0$1');if(o.names)o.list=o.names.split('\n').map(l=>l.replace(/^\d+\.\s*/,'').split(' | ')).filter(a=>a.length===3);memo.set(v.id,o);return o}
+const first=v=>{const p=parts(v);return p.list?p.list.slice(0,3).map(a=>a[0]).join(' · '):p.sa.split('\n')[0]?.replace(/[।॥|]+\s*\d*\s*$/,'')||''};
+const arch=(k,a='')=>`<div class="arch" style="--f:${dt(k).f}%"><img src="pics/${k}.jpg" alt="${esc(a)}" loading="lazy"></div>`,field=c=>root.style.setProperty('--c',c||'#a5241c');
+const card=p=>{const v=pick(p);return `<a class="pr" href="#/watch/${enc(v.id)}" style="--d:${dt(v.i).c};--f:${dt(v.i).f}%"><div class="im"><img src="pics/${v.i}.jpg" alt="" loading="lazy"><span class="len">${len(v.s)}</span><p class="line sa" lang="sa" style="color:#fff">${esc(first(v))}</p></div><h3>${esc(v.t)}</h3><p class="tx" lang="te">${esc(v.te)}</p></a>`};
+const cover=p=>{const v=pick(p);return `<a class="bk" href="#/book/${enc(p.b)}" style="--d:${dt(v.i).c}"><div class="cv"><span class="te" lang="te">${esc(v.te)}</span><b>${esc(v.t)}</b>${arch(v.i)}</div></a>`};
+const top=(k,en,te,sub,c)=>`<section class="top"><div class="wrap">${k?arch(k,en):''}<div>${te?`<p class="te" lang="te">${esc(te)}</p>`:''}<h1>${esc(en)}</h1><p>${sub}</p></div></div></section>`;
+function pager(L,make,cls='grid',step=36){let n=0;const g=document.createElement('div'),b=document.createElement('button');g.className=cls;b.className='more';b.textContent='Show more';const add=()=>{g.insertAdjacentHTML('beforeend',L.slice(n,n+step).map(make).join(''));n+=step;b.hidden=n>=L.length;b.style.display=b.hidden?'none':''};b.onclick=add;add();const f=document.createDocumentFragment();f.append(g,b);return f}
+const count=(n,w='prayer')=>`${n} ${n===1?w:w+'s'}`;
 
-const videos = typeof VIDEOS === 'undefined' ? [] : VIDEOS;
-const collections = ['Gayatri mantras', 'Daily prayers', 'Slokas', 'Names of the gods'];
-const byId = new Map(videos.map(video => [video.id, video]));
-const deityCounts = new Map();
-for (const video of videos) {
-  if (video.g) deityCounts.set(video.g, (deityCounts.get(video.g) || 0) + 1);
+// ---- home
+const WEEK=[['Sunday','ఆదివారం',['surya'],'Surya, the Sun'],['Monday','సోమవారం',['shiva','nataraja'],'Shiva'],['Tuesday','మంగళవారం',['hanuman','subrahmanya'],'Hanuman'],['Wednesday','బుధవారం',['ganesha','krishna'],'Ganesha'],['Thursday','గురువారం',['guru','dattatreya','sai'],'the Guru'],['Friday','శుక్రవారం',['lakshmi','lalita'],'Lakshmi'],['Saturday','శనివారం',['venkateswara','hanuman'],'Venkateswara']];
+const today=new Date(),doy=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5);
+const forDay=d=>{for(const k of WEEK[d][2]){const L=PRAYERS.filter(p=>p.x.i===k&&!p.x.n&&parts(p.x).sa.length<230);if(L.length)return L[doy%L.length]}return PRAYERS[0]};
+function home(){let d=today.getDay();
+ main.innerHTML=`<section class="hero"><div class="wrap" id="hero"></div></section><section class="week" aria-label="Prayers for each day of the week"><div class="wrap">${WEEK.map((w,i)=>{const p=forDay(i);return `<button data-d="${i}">${arch(p.x.i)}<b>${w[0]}</b><span class="tx" lang="te">${w[1]}</span></button>`}).join('')}</div></section>
+ <section class="band"><div class="wrap"><div class="head"><div><h2>Choose a deity</h2><p>Every painting opens the prayers for that deity.</p></div><a class="btn" href="#/deities">See all ${gods().length}</a></div><div class="gods">${gods().slice(0,12).map(god).join('')}</div></div></section>
+ ${skyHTML()}
+ <section class="band"><div class="wrap"><div class="head"><div><h2>Gayatri mantras</h2><p>One short mantra for each deity, chanted in Sanskrit and then explained in Telugu.</p></div><a class="btn" href="#/set/Gayatri%20mantras">See all ${PRAYERS.filter(p=>p.x.set==='Gayatri mantras').length}</a></div><div class="strip">${spread(PRAYERS.filter(p=>p.x.set==='Gayatri mantras')).slice(0,14).map(card).join('')}</div></div></section>
+ ${namesHTML()}
+ <section class="band shelf"><div class="wrap"><div class="head"><div><h2>A book for every prayer</h2><p>Read it on the screen, or print it, learn it and trace the letters.</p></div><a class="btn" href="#/books">Open the bookshelf</a></div>${feat()}<div class="strip">${spread(PRAYERS.filter(p=>!p.x.n)).slice(4,18).map(cover).join('')}</div></div></section>`;
+ const show=i=>{d=i;const p=forDay(i),v=pick(p),o=parts(v),w=WEEK[i];field(dt(v.i).c);$('#hero').innerHTML=`<div class="say"><p class="day">${i===today.getDay()?'Today is '+w[0]:w[0]}, by custom a day for ${w[3]}</p><h1>${esc(v.t)}</h1><p class="sa" lang="sa">${esc(o.sa).replace(/\n/g,'<br>')}</p><p class="mean">${esc(o.me||'')}</p><div class="row"><a class="btn gold" href="#/watch/${enc(v.id)}">Watch and listen</a><a class="btn" href="#/book/${enc(p.b)}">Open its book</a></div></div>${arch(v.i,dt(v.i).en).replace('loading="lazy"','')}`;$$('.week button').forEach(b=>{const on=+b.dataset.d===i;b.setAttribute('aria-pressed',on);if(on){const s=b.parentElement;s.scrollLeft=b.offsetLeft-s.offsetLeft-s.clientWidth/2+b.clientWidth/2}})};
+ $$('.week button').forEach(b=>b.onclick=()=>show(+b.dataset.d));show(d);sky()}
+const spread=L=>{const m=new Map();L.forEach(p=>{const k=p.x.i;m.has(k)||m.set(k,[]);m.get(k).push(p)});const o=[],q=[...m.values()].map(a=>[...a]);while(q.some(a=>a.length))q.forEach(a=>a.length&&o.push(a.shift()));return o};
+let GL;const gods=()=>GL??=(()=>{const m=new Map();PRAYERS.forEach(p=>{const n=dt(p.x.i).en;m.has(n)||m.set(n,{k:p.x.i,n:0});m.get(n).n++});return[...m.values()].sort((a,b)=>(a.k==='peace')-(b.k==='peace')||b.n-a.n)})();
+const god=g=>`<a class="god" href="#/deity/${enc(dt(g.k).en)}" style="--d:${dt(g.k).c}">${arch(g.k)}<p class="te" lang="te">${esc(dt(g.k).te)}</p><span>${esc(dt(g.k).en)}, ${count(g.n)}</span></a>`;
+// ---- the day, from waking to sleep
+const STEP=t=>t.replace('Morning prayers: ',''),HOURS=DAY.filter(t=>PRAYERS.some(p=>p.x.w===t));
+const skyHTML=()=>`<section class="sky" id="sky"><div class="wrap"><div class="head"><div><h2>Through the day</h2><p>Traditional prayers from waking to sleep. Touch a lamp on the path of the sun.</p></div></div><div class="arcbox"></div></div><div class="steps" role="group" aria-label="Time of day"></div><div class="land"><div class="strip" id="now"></div></div></section>`;
+function sky(){const h=today.getHours()+today.getMinutes()/60,n=HOURS.length,guess=h<6||h>=20.5?(h>=20.5||h<3?'Before sleep':'On waking'):h<7?'Bathing':h<11?'Morning prayers: Ganesha':h<14?'Before meals':h<18?'Walking around the shrine':'Lighting the lamp';let at=Math.max(0,HOURS.indexOf(guess));
+ const X=i=>40+i*(1200/(n-1)),Y=i=>250-Math.sin(Math.PI*i/(n-1))*205;$('.arcbox').innerHTML=`<svg class="arc" viewBox="0 0 1280 290" role="group" aria-label="The path of the sun with one lamp for each time"><path d="M${HOURS.map((_,i)=>X(i).toFixed(1)+' '+Y(i).toFixed(1)).join('L')}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><circle id="sun" r="34" fill="#ffd45a"/><circle id="halo" r="52" fill="#ffd45a" opacity=".28"/>${HOURS.map((t,i)=>`<g tabindex="0" role="button" data-h="${i}" aria-label="${esc(STEP(t))}"><circle cx="${X(i)}" cy="${Y(i)}" r="24" fill="transparent"/><circle cx="${X(i)}" cy="${Y(i)}" r="9" fill="#fff"/></g>`).join('')}<text id="lab" text-anchor="middle"></text></svg>`;$('.steps').innerHTML=HOURS.map((t,i)=>`<button data-h="${i}">${esc(STEP(t))}</button>`).join('');
+ const go=(i,mv)=>{at=i;for(const s of['#sun','#halo']){$(s).setAttribute('cx',X(i));$(s).setAttribute('cy',Y(i))}const l=$('#lab');l.textContent=STEP(HOURS[i]);l.setAttribute('x',Math.min(1190,Math.max(90,X(i))));l.setAttribute('y',Y(i)+(i>2&&i<n-3?72:-62));$('#now').innerHTML=PRAYERS.filter(p=>p.x.w===HOURS[i]).map(card).join('');$('#now').scrollLeft=0;$$('.steps button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);if(j===i){const s=b.parentElement;s.scrollLeft=b.offsetLeft-s.clientWidth/2+b.clientWidth/2}})};
+ $$('[data-h]',$('#sky')).forEach(b=>{b.addEventListener('click',()=>go(+b.dataset.h));b.addEventListener('keydown',e=>{if(b.tagName==='g'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+b.dataset.h)}})});go(at)}
+const nameP=()=>PRAYERS.filter(p=>p.x.n).sort((a,b)=>b.x.n-a.x.n);
+const namesHTML=()=>`<section class="band names"><div class="wrap"><div class="head"><div><h2>Names of the gods</h2><p>Each name is chanted, then explained. The number is how many names the list has.</p></div></div><div class="nm">${nameP().map(p=>`<a href="#/watch/${enc(p.x.id)}">${arch(p.x.i)}<b>${p.x.n}</b><span>${esc(p.x.t.replace(/: \d+ names$/,''))}<br><span class="tx" lang="te">${esc(p.x.te)}</span></span></a>`).join('')}</div></div></section>`;
+const feat=()=>`<div class="feat"><img src="https://dlmastery.github.io/stotra-books/ganesha-16/img/name_1.jpg" alt="Ganesha among lotuses at sunrise" loading="lazy"><div><p class="te" lang="te">శ్రీ గణేశ షోడశ నామాలు</p><h2>Sixteen names of Ganesha</h2><p>An illustrated booklet with sound: the hymn word by word, a painting for each name, a quiz and pages to print.</p><a class="btn gold" href="https://dlmastery.github.io/stotra-books/ganesha-16/">Open the booklet</a></div></div>`;
+
+// ---- lists
+function listing(k,en,te,L,sub,c){field(c||(k?dt(k).c:'#a5241c'));main.innerHTML=top(k,en,te,sub||count(L.length))+'<section class="band"><div class="wrap" id="out"></div></section>';if(!L.length){$('#out').innerHTML='<div class="empty"><h2>Nothing found</h2><p>Try a deity, such as Ganesha, or a few words of the prayer.</p><a class="btn" href="#/all">See all prayers</a></div>';return}$('#out').append(pager(L,card))}
+function all(){field('#7a1d2b');const sets=[...new Set(PRAYERS.map(p=>p.x.set))];main.innerHTML=top('', 'All prayers','',`${count(PRAYERS.length)}, ${VIDEOS.length} videos`)+`<section class="band"><div class="wrap" id="out"><div class="chips">${sets.map(s=>`<a href="#/set/${enc(s)}">${esc(s)} (${PRAYERS.filter(p=>p.x.set===s).length})</a>`).join('')}</div></div></section>`;$('#out').append(pager(PRAYERS,card))}
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function search(q){const w=fold(q).split(/\s+/).filter(Boolean),L=PRAYERS.map(p=>{const v=p.x,d=dt(v.i),a=fold([v.t,v.te,d.en,d.te,v.g].join(' ')),b=fold(v.x);return[p,w.every(x=>a.includes(x))?2:w.every(x=>b.includes(x))?1:0]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);listing('',`“${q}”`,'',L,`${count(L.length)} found`,'#7a1d2b')}
+
+// ---- watch
+let opened=0;
+function watch(v){const p=pBy.get(base(v)),o=parts(v),d=dt(v.i),tall=v.k==='short',other=p.v[tall?'video':'short'],saved=store.get('saved',[]);field(d.c);
+ const src=v.y?`https://www.youtube-nocookie.com/embed/${enc(v.y)}?rel=0`:`https://drive.google.com/file/d/${enc(v.d)}/preview`,pic=v.p?`thumbs/${enc(v.id)}.jpg`:`pics/${v.i}.jpg`,rel=[...PRAYERS.filter(q=>q!==p&&q.x.i===v.i),...PRAYERS.filter(q=>q!==p&&q.x.i!==v.i&&q.x.g===v.g)].slice(0,14);
+ main.innerHTML=`<section class="stage${tall?' tall':''}"><div class="wrap"><div><div class="box" id="box"><iframe title="${esc(v.t)}" ${v.y?'':'credentialless'} src="${src}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>${v.y?'':`<div class="cover"><img src="${pic}" alt=""><i></i><span role="status">Loading, about 10 seconds</span></div>`}</div>${v.d?`<div class="help"><span id="hint">Not playing here?</span><button id="pop">Play in a window</button></div>`:''}</div>
+ <div><h1>${esc(v.t)}</h1><p class="te" lang="te">${esc(v.te)}</p>${o.sa?`<p class="sa" lang="sa">${esc(o.sa).replace(/\n/g,'<br>')}</p>`:''}${o.ia?`<p class="ia" lang="sa-Latn">${esc(o.ia).replace(/\n/g,'<br>')}</p>`:''}<div class="row"><a class="btn gold" href="#/book/${enc(p.b)}">Open its book</a>${other?`<a class="btn" href="#/watch/${enc(other.id)}">${tall?'Wide video':'Tall video'}</a>`:''}<button id="save" aria-pressed="${saved.includes(p.b)}">${saved.includes(p.b)?'Saved':'Save'}</button><button id="copy">Copy link</button>${v.y?`<a class="btn" href="https://www.youtube.com/watch?v=${enc(v.y)}" target="_blank" rel="noopener">YouTube</a>`:''}</div>${tall&&o.mt?`<div class="mt"><p class="tx" lang="te">${esc(o.mt)}</p><p>${esc(o.me)}</p></div>`:''}</div></div></section>
+ <section class="band"><div class="wrap">${o.list?`<ol class="list">${o.list.map((a,i)=>`<li><b lang="sa">${i+1}. ${esc(a[0])}</b><span class="tx" lang="te">${esc(a[1])}</span><br>${esc(a[2])}</li>`).join('')}</ol>`:`<div class="read">${[['mt','భావం','tx big'],['me','Meaning','big'],['es','సారాంశం','tx'],['why','Why chant this',''],['how_te','జపించే విధానం','tx'],['how','How and when',''],['gain','What it is said to bring','']].filter(a=>o[a[0]]&&!(tall&&(a[0]==='mt'||a[0]==='me'))).map(a=>`<div><h2${a[2].includes('tx')?' lang="te"':''}>${a[1]}</h2><p class="${a[2]}">${esc(o[a[0]])}</p></div>`).join('')}</div>`}</div></section>
+ ${rel.length?`<section class="band shelf"><div class="wrap"><div class="head"><h2>More for ${esc(d.en)}</h2><a class="btn" href="#/deity/${enc(d.en)}">See all</a></div><div class="strip">${rel.map(card).join('')}</div></div></section>`:''}`;
+ $('#save').onclick=e=>{let s=store.get('saved',[]);const on=!s.includes(p.b);s=on?[p.b,...s]:s.filter(x=>x!==p.b);store.set('saved',s);e.target.textContent=on?'Saved':'Save';e.target.setAttribute('aria-pressed',on)};
+ $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied'}catch{e.target.textContent='Copy it from the address bar'}setTimeout(()=>e.target.textContent='Copy link',2200)};
+ if($('#pop'))$('#pop').onclick=()=>{const w=tall?480:Math.min(1120,screen.availWidth-80),h=tall?Math.min(860,screen.availHeight-80):Math.round(w*9/16)+20,u=`https://drive.google.com/file/d/${enc(v.d)}/preview`;if(!window.open(u,'sloka',`popup,width=${w},height=${h},left=${(screen.availWidth-w)/2|0},top=${(screen.availHeight-h)/2|0}`))location.href=u};
+ // Drive's player starts slowly on a black frame: the picture stays on top until the player can take the tap
+ const c=$('.cover'),f=$('#box iframe');if(c){const ready=()=>{c.classList.add('ready');$('span',c).textContent='Tap to play'},wait=opened++?6500:9000;f.addEventListener('load',()=>setTimeout(ready,wait),{once:true});setTimeout(ready,20000);const t=setInterval(()=>{if(!c.isConnected)return clearInterval(t);if(document.activeElement===f){clearInterval(t);c.classList.add('gone');$('#hint').textContent='Still dark? Tap the play button once more, or';setTimeout(()=>c.remove(),900)}},150)}}
+
+// ---- a book for each prayer, on screen and on A5 paper
+function book(p){const v=pick(p),o=parts(v),d=dt(v.i);field(d.c);const br=s=>esc(s||'').replace(/\n/g,'<br>'),foot=n=>`<footer>${esc(v.t)}, page ${n}</footer>`,sa=o.sa.split('\n'),tl=(o.tl||'').split('\n');let P=[`<section class="pg one"><p class="te" lang="te">${esc(v.te)}</p><h1>${esc(v.t)}</h1>${arch(v.i,d.en).replace('loading="lazy"','')}</section>`];
+ if(o.list){for(let i=0;i<o.list.length;i+=8)P.push(`<section class="pg"><h2>${i?'':'The names'}</h2>${o.list.slice(i,i+8).map((a,j)=>`<h3 lang="sa" class="sa" style="font-size:1.35em;margin:.5em 0 0">${i+j+1}. ${esc(a[0])}</h3><p><span class="tx" lang="te">${esc(a[1])}</span><br>${esc(a[2])}</p>`).join('')}${foot(P.length+1)}</section>`)}
+ else{P.push(`<section class="pg"><h2>The prayer</h2><p class="sa" lang="sa">${br(o.sa)}</p><p class="tl tx" lang="te">${br(o.tl)}</p><p class="ia" lang="sa-Latn">${br(o.ia)}</p><h3 lang="te">భావం</h3><p class="tx" lang="te">${esc(o.mt)}</p><h3>Meaning</h3><p>${esc(o.me)}</p>${foot(2)}</section>`);
+  P.push(`<section class="pg"><h2>Why, when and how</h2>${[['es','సారాంశం',1],['why','Why chant it',0],['how_te','జపించే విధానం',1],['how','How and when',0]].filter(a=>o[a[0]]).map(a=>`<h3>${a[1]}</h3><p class="${a[2]?'tx':''}">${esc(a[0]==='how'?o.how.split('\n').slice(0,4).join('\n'):o[a[0]])}</p>`).join('')}${foot(3)}</section>`);
+  P.push(`<section class="pg"><h2>Learn it by hand</h2><p>Say each line aloud, trace it, then write it below.</p>${tl.concat(sa).slice(0,6).map(l=>`<p class="tr tx" style="font-size:${l.length>34?1.15:l.length>26?1.4:1.7}em">${esc(l.replace(/[|।॥]+\s*$/,''))}</p>`).join('')}<div class="rule"></div><h3>Fill a petal each time you say it</h3><div class="count">${'<i></i>'.repeat(24)}</div>${foot(4)}</section>`)}
+ main.innerHTML=`<section class="book"><div class="tools"><button class="gold" id="print">Print this book</button><a class="btn" href="#/watch/${enc(v.id)}">Watch and listen</a><a class="btn" href="#/books">Bookshelf</a><span>${P.length} pages, A5. To save it as a file, print and choose “Save as PDF”.</span></div><div class="pages">${P.join('')}</div></section>`;$$('.pg').forEach(g=>{let s=1;while(g.scrollHeight>g.clientHeight+2&&s>.6){s-=.04;g.style.setProperty('zoom',1);g.style.fontSize=`calc(${s} * var(--z,16px))`;g.style.setProperty('--z',getComputedStyle(document.body).fontSize)}});$('#print').onclick=()=>print()}
+function books(){field('#7a1d2b');const L=PRAYERS;main.innerHTML=top('','Bookshelf','పుస్తకాలు',`${L.length} small books, one for each prayer, to read, print and learn from`)+`<section class="band shelf"><div class="wrap" id="out">${feat()}<div class="chips"></div></div></section>`;const ch=$('.chips');let cur;const show=s=>{$$('#out>.grid,#out>.more').forEach(x=>x.remove());$('#out').append(pager(s?L.filter(p=>p.x.set===s):spread(L),cover));$$('a',ch).forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===s))};ch.innerHTML=['',...new Set(L.map(p=>p.x.set))].map(s=>`<a href="#/books" data-s="${esc(s)}">${esc(s)||'All books'}</a>`).join('');$$('a',ch).forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.s)});show('')}
+
+// ---- moving between pages
+function route(){const [,a='',...r]=location.hash.split('/'),b=decodeURIComponent(r.join('/'));let t='';
+ if(a==='watch'){const v=byId.get(b)||pBy.get(b)&&pick(pBy.get(b));if(v){watch(v);t=v.t}else miss()}else if(a==='book'){const p=pBy.get(b)||byId.get(b)&&pBy.get(base(byId.get(b)));if(p){book(p);t=p.x.t+', book'}else miss()}
+ else if(a==='books'){books();t='Books'}else if(a==='all'||a==='shorts'){all();t='All prayers'}else if(a==='deities'){field('#7a1d2b');main.innerHTML=top('','Deities','దేవతలు',`${gods().length} forms of the divine`)+`<section class="band"><div class="wrap gods">${gods().map(god).join('')}</div></section>`;t='Deities'}
+ else if(a==='day'){field('#24326b');main.innerHTML=skyHTML()+`<section class="band"><div class="wrap"><div class="head"><h2>All daily prayers</h2></div><div class="grid">${PRAYERS.filter(p=>p.x.w).sort((x,y)=>DAY.indexOf(x.x.w)-DAY.indexOf(y.x.w)).map(card).join('')}</div></div></section>`;sky();t='Daily prayers'}
+ else if(a==='deity'){const L=PRAYERS.filter(p=>dt(p.x.i).en===b||p.x.g===b),k=L.find(p=>dt(p.x.i).en===b)?.x.i||L[0]?.x.i;listing(k,b,k&&dt(k).en===b?dt(k).te:'',L);t=b}
+ else if(a==='set'){if(b==='Names of the gods'){field('#a5241c');main.innerHTML=namesHTML()}else listing('',b,'',PRAYERS.filter(p=>p.x.set===b),'','#7a1d2b');t=b}
+ else if(a==='saved'){const s=store.get('saved',[]).map(x=>pBy.get(x)||pBy.get(x.replace(/-[sv]$/,''))).filter(Boolean);if(s.length)listing('','Saved prayers','',s,'','#7a1d2b');else{field('#7a1d2b');main.innerHTML='<div class="empty"><h2>No saved prayers yet</h2><p>Press Save beside any video and it will wait for you here.</p><a class="btn" href="#/all">Find a prayer</a></div>'}t='Saved'}
+ else if(a==='search'){$('#q').value=b;search(b);t='Search'}else home();
+ document.title=(t?t+' | ':'')+'Sloka Library';$$('#nav a').forEach(n=>n.toggleAttribute('aria-current',n.getAttribute('href')===location.hash||n.getAttribute('href')==='#/books'&&a==='book'));scrollTo({top:0,behavior:'instant'})}
+const miss=()=>{main.innerHTML='<div class="empty"><h2>This prayer is not here</h2><p>It may have moved while its picture is being corrected.</p><a class="btn" href="#/all">See all prayers</a></div>'};
+$('#find').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/search/'+enc(q)};addEventListener('hashchange',()=>{route();main.focus({preventScroll:true})});route();
 }
-const deities = [...deityCounts.keys()].sort((a, b) => a.localeCompare(b));
-const shorts = videos.filter(video => video.k === 'short');
-const fullVideos = videos.filter(video => video.k === 'video');
-const featured = fullVideos.find(video => video.y) || fullVideos.find(video => video.d) || fullVideos[0];
-const batchSize = 48;
-
-const main = document.querySelector('#main');
-const rail = document.querySelector('#rail');
-const tabbar = document.querySelector('#tabbar');
-const menu = document.querySelector('#menu');
-const scrim = document.querySelector('#scrim');
-const searchInput = document.querySelector('#search-input');
-const themeButton = document.querySelector('#theme');
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-const mobile = matchMedia('(max-width: 760px)');
-const icons = {
-  home: 'm3 10 9-7 9 7v10h-6v-6H9v6H3z',
-  shorts: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 6 5 3-5 3z',
-  collection: 'M4 6h16M4 11h16M4 16h10',
-  deity: 'M12 20c-5 0-8-3-9-8 4 0 7 2 9 6 2-4 5-6 9-6-1 5-4 8-9 8Zm0-5c-4-3-4-7 0-11 4 4 4 8 0 11Z',
-  saved: 'M6 4h12v16l-6-4-6 4z',
-  play: 'm9 5 11 7-11 7z',
-  arrow: 'M4 12h15m-6-6 6 6-6 6',
-  link: 'M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-6-5l-2 2m0 5a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 6 5l2-2',
-  external: 'M13 4h7v7m0-7-9 9m7 0v7H4V6h7',
-};
-
-function element(tag, className, value) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (value != null) node.textContent = value;
-  return node;
-}
-
-function icon(name) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(ns, 'path');
-  path.setAttribute('d', icons[name]);
-  svg.append(path);
-  return svg;
-}
-
-function link(href, className, label) {
-  const anchor = element('a', className, label);
-  anchor.href = href;
-  return anchor;
-}
-
-function button(className, label) {
-  const control = element('button', className, label);
-  control.type = 'button';
-  return control;
-}
-
-function route(section, value) {
-  return '#/' + section + (value == null ? '' : '/' + encodeURIComponent(value));
-}
-
-function readStorage(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function writeStorage(key, value) {
-  try {
-    localStorage.setItem(key, value);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function loadSaved() {
-  try {
-    const list = JSON.parse(readStorage('sloka-saved'));
-    return new Set(Array.isArray(list) ? list.filter(id => typeof id === 'string') : []);
-  } catch {
-    return new Set();
-  }
-}
-
-const saved = loadSaved();
-let theme = readStorage('sloka-theme');
-
-function applyTheme() {
-  const dark = theme === 'dark' || (theme !== 'light' && systemTheme.matches);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
-  themeButton.setAttribute('aria-label', label);
-  themeButton.title = label;
-}
-
-themeButton.addEventListener('click', () => {
-  theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  writeStorage('sloka-theme', theme);
-  applyTheme();
-});
-systemTheme.addEventListener('change', applyTheme);
-applyTheme();
-
-function closeMenu(returnFocus = false) {
-  document.body.classList.remove('drawer-open');
-  scrim.hidden = true;
-  menu.setAttribute('aria-expanded', 'false');
-  if (returnFocus) menu.focus();
-}
-
-menu.addEventListener('click', () => {
-  if (mobile.matches) {
-    if (document.body.classList.contains('drawer-open')) {
-      closeMenu(true);
-    } else {
-      document.body.classList.add('drawer-open');
-      scrim.hidden = false;
-      menu.setAttribute('aria-expanded', 'true');
-      rail.querySelector('a')?.focus();
-    }
-    return;
-  }
-  const collapsed = document.body.classList.toggle('rail-collapsed');
-  menu.setAttribute('aria-expanded', String(!collapsed));
-});
-
-scrim.addEventListener('click', () => closeMenu(true));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && document.body.classList.contains('drawer-open')) closeMenu(true);
-});
-function syncMenu() {
-  closeMenu();
-  menu.setAttribute('aria-expanded', String(!mobile.matches && !document.body.classList.contains('rail-collapsed')));
-}
-mobile.addEventListener('change', syncMenu);
-syncMenu();
-
-function navLink(label, href, symbol, current, count) {
-  const anchor = link(href, 'nav-link');
-  if (current === href) anchor.setAttribute('aria-current', 'page');
-  anchor.append(icon(symbol), element('span', 'nav-label', label));
-  if (count != null) anchor.append(element('span', 'nav-count', count));
-  return anchor;
-}
-
-function renderNavigation(current) {
-  const primary = [
-    ['Home', route(''), 'home'],
-    ['Shorts', route('shorts'), 'shorts'],
-    ['Saved', route('saved'), 'saved'],
-  ];
-  const nav = element('nav', 'rail-nav');
-  nav.setAttribute('aria-label', 'Browse the library');
-  const primaryLinks = element('div', 'nav-group');
-  for (const [label, href, symbol] of primary) {
-    primaryLinks.append(navLink(label, href, symbol, current, label === 'Saved' ? saved.size : null));
-  }
-  nav.append(primaryLinks);
-  const groups = [
-    ['Collections', collections, 'set', 'collection'],
-    ['Deities', deities, 'deity', 'deity'],
-  ];
-  for (const [label, names, section, symbol] of groups) {
-    if (!names.length) continue;
-    const group = element('div', 'nav-group');
-    group.append(element('h2', 'nav-heading', label));
-    for (const name of names) {
-      const count = section === 'deity' ? deityCounts.get(name) : null;
-      group.append(navLink(name, route(section, name), symbol, current, count));
-    }
-    nav.append(group);
-  }
-  rail.replaceChildren(nav);
-  tabbar.replaceChildren(
-    navLink(...primary[0], current),
-    navLink(...primary[1], current),
-    navLink('Browse', '#/', 'collection', current === '#/' ? '' : current),
-    navLink(...primary[2], current),
-  );
-  const browse = tabbar.children[2];
-  browse.setAttribute('aria-controls', 'rail');
-  browse.addEventListener('click', event => {
-    event.preventDefault();
-    menu.click();
-  });
-  if (/^#\/(set|deity)\//.test(current)) browse.setAttribute('aria-current', 'true');
-}
-
-function telugu(tag, className, value) {
-  const node = element(tag, className, value);
-  node.lang = 'te';
-  return node;
-}
-
-function thumbnailURL(video) {
-  if (video.y) return 'https://i.ytimg.com/vi/' + encodeURIComponent(video.y) + '/hqdefault.jpg';
-  if (video.p) return 'thumbs/' + encodeURIComponent(video.id) + '.jpg';
-  if (video.d) return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(video.d) + '&sz=w640';
-  return '';
-}
-
-function duration(seconds) {
-  if (!Number.isFinite(seconds) || seconds <= 0) return '';
-  const total = Math.floor(seconds);
-  const minutes = Math.floor(total / 60);
-  const tail = String(total % 60).padStart(2, '0');
-  return minutes < 60 ? minutes + ':' + tail : Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0') + ':' + tail;
-}
-
-function thumbnail(video, showLength = true) {
-  const frame = element('div', 'thumbnail');
-  const fallback = telugu('span', 'thumbnail-fallback', video.te || '');
-  if (!video.te) {
-    fallback.lang = 'en';
-    fallback.textContent = video.t;
-  }
-  frame.append(fallback);
-  const src = thumbnailURL(video);
-  if (src) {
-    const image = element('img', 'thumbnail-image');
-    image.alt = video.t + ' thumbnail';
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    image.addEventListener('load', () => {
-      fallback.hidden = true;
-      image.classList.add('loaded');
-    }, { once: true });
-    image.addEventListener('error', () => image.remove(), { once: true });
-    image.src = src;
-    frame.append(image);
-  }
-  const length = showLength ? duration(video.s) : '';
-  if (length) frame.append(element('span', 'duration', length));
-  return frame;
-}
-
-function card(video, compact = false) {
-  const anchor = link(route('watch', video.id), 'card');
-  if (video.k === 'short') anchor.classList.add('short-card');
-  if (compact) anchor.classList.add('compact-card');
-  anchor.setAttribute('aria-label', video.t + (video.te ? ' · ' + video.te : ''));
-  const details = element('div', 'card-details');
-  details.append(element('h3', 'card-title', video.t));
-  if (video.te) details.append(telugu('p', 'card-telugu', video.te));
-  if (video.c) details.append(element('p', 'card-channel', video.c));
-  anchor.append(thumbnail(video), details);
-  return anchor;
-}
-
-function countLabel(count) {
-  return count + (count === 1 ? ' video' : ' videos');
-}
-
-function sectionHeader(title, action) {
-  const heading = element('header', 'section-heading');
-  heading.append(element('h2', '', title));
-  if (action) heading.append(action);
-  return heading;
-}
-
-function emptyState(title, message) {
-  const box = element('section', 'empty-state');
-  const mark = element('span', 'empty-mark');
-  mark.append(icon('deity'));
-  box.append(mark, element('h2', '', title), element('p', '', message), link(route(''), 'button secondary', 'Back to home'));
-  return box;
-}
-
-function renderGrid(parent, list, kind = '') {
-  renderBatches(parent, list, element('div', 'video-grid ' + kind));
-}
-
-function renderBatches(parent, list, grid) {
-  const pager = element('div', 'pager');
-  const more = button('button secondary', 'Show more');
-  let offset = 0;
-  function fill() {
-    const first = offset;
-    const batch = list.slice(offset, offset + batchSize);
-    grid.append(...batch.map(video => card(video)));
-    offset += batch.length;
-    if (document.activeElement === more) grid.children[first]?.focus({ preventScroll: true });
-    pager.hidden = offset >= list.length;
-  }
-  more.addEventListener('click', fill);
-  pager.append(more);
-  parent.append(grid, pager);
-  fill();
-}
-
-function renderHome() {
-  const home = element('h1', 'visually-hidden', 'Sloka Library');
-  const chips = element('nav', 'chips scroll-row');
-  chips.setAttribute('aria-label', 'Explore collections and deities');
-  const all = link(route(''), 'chip', 'All videos');
-  all.setAttribute('aria-current', 'page');
-  chips.append(all);
-  for (const name of collections) chips.append(link(route('set', name), 'chip', name));
-  for (const name of deities) chips.append(link(route('deity', name), 'chip deity-chip', name));
-  main.append(home, chips);
-
-  if (featured) {
-    const hero = element('section', 'hero');
-    const details = element('div', 'hero-details');
-    const label = element('p', 'hero-label');
-    label.append(icon('deity'), element('span', '', 'Featured prayer'));
-    const title = element('h2', '', featured.t);
-    const watch = link(route('watch', featured.id), 'button hero-button');
-    watch.append(icon('play'), element('span', '', 'Watch video'));
-    details.append(label, title);
-    if (featured.te) details.append(telugu('p', 'hero-telugu', featured.te));
-    details.append(watch);
-    const artwork = link(route('watch', featured.id), 'hero-art');
-    artwork.setAttribute('aria-label', 'Watch ' + featured.t);
-    artwork.append(thumbnail(featured, false));
-    hero.append(details, artwork);
-    main.append(hero);
-  }
-
-  if (shorts.length) {
-    const shelf = element('section', 'home-section');
-    const viewAll = link(route('shorts'), 'section-link', 'View all Shorts');
-    viewAll.append(icon('arrow'));
-    const row = element('div', 'short-shelf scroll-row');
-    shelf.append(sectionHeader('Shorts', viewAll));
-    renderBatches(shelf, shorts, row);
-    main.append(shelf);
-  }
-
-  if (fullVideos.length) {
-    const section = element('section', 'home-section');
-    section.append(sectionHeader('Full videos'));
-    renderGrid(section, fullVideos);
-    main.append(section);
-  }
-
-  if (!videos.length) main.append(emptyState('The library is empty', 'Videos will appear here when the catalog is available.'));
-}
-
-function renderListing(title, list, message, kind) {
-  const header = element('header', 'page-heading');
-  header.append(element('h1', '', title), element('p', 'result-count', countLabel(list.length)));
-  main.append(header);
-  if (list.length) renderGrid(main, list, kind);
-  else main.append(emptyState('No videos found', message));
-}
-
-function playerURL(video) {
-  if (video.y) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video.y) + '?rel=0';
-  if (video.d) return 'https://drive.google.com/file/d/' + encodeURIComponent(video.d) + '/preview';
-  return '';
-}
-
-function external(href, label) {
-  const anchor = link(href, 'button secondary');
-  anchor.target = '_blank';
-  anchor.rel = 'noopener noreferrer';
-  anchor.append(icon('external'), element('span', '', label));
-  return anchor;
-}
-
-async function copyCurrentLink() {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(location.href);
-      return true;
-    } catch {
-      // Some browsers deny Clipboard API access for local previews.
-    }
-  }
-  const input = element('textarea', 'clipboard-buffer');
-  input.value = location.href;
-  input.readOnly = true;
-  document.body.append(input);
-  input.select();
-  try {
-    return document.execCommand('copy');
-  } catch {
-    return false;
-  } finally {
-    input.remove();
-  }
-}
-
-function description(video) {
-  const section = element('section', 'description');
-  const title = element('h2', '', 'Description');
-  const lines = element('div', 'description-lines');
-  const content = String(video.x || '').replace(/\r\n?/g, '\n').split('\n');
-  for (const line of content) {
-    const node = element('div', 'description-line', line || '\u00a0');
-    const firstScript = line.match(/[\u0900-\u097F\u0C00-\u0C7F]/)?.[0];
-    if (firstScript) node.lang = firstScript < '\u0C00' ? 'sa-Deva' : 'te';
-    lines.append(node);
-  }
-  title.id = 'description-title';
-  lines.id = 'description-text';
-  section.setAttribute('aria-labelledby', title.id);
-  section.append(title, lines);
-  const toggle = button('button text-button', 'Show more');
-  toggle.setAttribute('aria-controls', lines.id);
-  toggle.setAttribute('aria-expanded', 'false');
-  function setExpanded(expanded) {
-    lines.classList.toggle('collapsed', !expanded);
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? 'Show less' : 'Show more';
-  }
-  setExpanded(false);
-  toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') === 'false'));
-  section.append(toggle);
-  return { section, lines, toggle };
-}
-
-function prayerKey(id) {
-  const separator = id.lastIndexOf('-');
-  return separator > 0 ? id.slice(0, separator) : null;
-}
-
-function relatedVideos(video) {
-  const candidates = videos.filter(item => item.id !== video.id);
-  const sameDeity = candidates.filter(item => video.g && item.g === video.g);
-  const sameCollection = candidates.filter(item => video.set && item.set === video.set);
-  return [...new Set([...sameDeity, ...sameCollection, ...candidates])].slice(0, 12);
-}
-
-// Google Drive's player needs some seconds and starts on a black frame. Until it plays, the clear picture stays on top.
-// Once the player is ready the picture lets the tap through, so one tap starts the video.
-let drivePlayersOpened = 0;
-function coverWhileLoading(stage, iframe, video) {
-  // The first Drive video of a visit loads Google's whole player and needs longest.
-  const settle = drivePlayersOpened++ ? 6500 : 9000;
-  const cover = element('div', 'player-cover');
-  const image = element('img');
-  image.src = thumbnailURL(video);
-  image.alt = '';
-  const label = element('span', 'player-cover-label', 'Loading the video, about 10 seconds');
-  label.setAttribute('role', 'status');
-  cover.append(image, element('span', 'player-cover-play'), label);
-  stage.append(cover);
-  const ready = () => {
-    cover.classList.add('ready');
-    label.textContent = 'Tap to play';
-  };
-  iframe.addEventListener('load', () => setTimeout(ready, settle), { once: true });
-  setTimeout(ready, 20000);
-  const watch = setInterval(() => {
-    if (!cover.isConnected) return clearInterval(watch);
-    if (document.activeElement === iframe) {
-      clearInterval(watch);
-      cover.classList.add('gone');
-      const hint = document.querySelector('.player-help span');
-      if (hint) hint.textContent = 'Still dark? Tap the play button once more, or';
-      setTimeout(() => cover.remove(), 900);
-    }
-  }, 150);
-}
-
-function renderWatch(video) {
-  const layout = element('div', 'watch-layout');
-  const primary = element('article', 'watch-primary');
-  const stage = element('div', video.k === 'short' ? 'player-stage vertical' : 'player-stage');
-  const src = playerURL(video);
-  if (src) {
-    const iframe = element('iframe', 'player');
-    iframe.title = video.t;
-    if (!video.y) iframe.setAttribute('credentialless', ''); // Drive plays as for any visitor, whatever Google accounts are signed in
-    iframe.src = src;
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-    iframe.allowFullscreen = true;
-    stage.append(iframe);
-    if (!video.y) coverWhileLoading(stage, iframe, video);
-  } else {
-    stage.append(element('p', 'player-unavailable', 'This video has no playback link.'));
-  }
-
-  const help = element('p', 'player-help');
-  if (video.d && !video.y) {
-    const pop = button('button secondary');
-    pop.append(icon('play'), element('span', '', 'Play in a window'));
-    pop.addEventListener('click', () => {
-      const w = video.k === 'short' ? 480 : Math.min(1120, screen.availWidth - 80);
-      const h = video.k === 'short' ? Math.min(860, screen.availHeight - 80) : Math.round(w * 9 / 16) + 20;
-      const url = 'https://drive.google.com/file/d/' + encodeURIComponent(video.d) + '/preview';
-      const left = Math.round((screen.availWidth - w) / 2), top = Math.round((screen.availHeight - h) / 2);
-      if (!window.open(url, 'sloka-player', `popup,width=${w},height=${h},left=${left},top=${top}`)) location.href = url;
-    });
-    help.append(element('span', '', 'The first start can take about 10 seconds. Not playing here?'), pop);
-  }
-
-  const info = element('header', 'watch-info');
-  info.append(element('h1', '', video.t));
-  if (video.te) info.append(telugu('p', 'watch-telugu', video.te));
-  if (video.c) info.append(element('p', 'watch-channel', video.c));
-
-  const actions = element('div', 'watch-actions');
-  if (video.y) actions.append(external('https://www.youtube.com/watch?v=' + encodeURIComponent(video.y), 'Watch on YouTube'));
-  if (video.d) actions.append(external('https://drive.google.com/file/d/' + encodeURIComponent(video.d) + '/view', 'Watch on Google Drive'));
-  const status = element('p', 'action-status');
-  status.setAttribute('role', 'status');
-  const copy = button('button secondary');
-  copy.append(icon('link'), element('span', '', 'Copy link'));
-  copy.addEventListener('click', async () => {
-    const copied = await copyCurrentLink();
-    copy.focus();
-    status.textContent = copied ? 'Link copied.' : 'Copy the video link from your address bar.';
-  });
-  const save = button('button secondary');
-  const saveLabel = element('span');
-  save.append(icon('saved'), saveLabel);
-  function syncSave() {
-    const isSaved = saved.has(video.id);
-    save.setAttribute('aria-pressed', String(isSaved));
-    saveLabel.textContent = isSaved ? 'Saved' : 'Save';
-  }
-  syncSave();
-  save.addEventListener('click', () => {
-    if (saved.has(video.id)) saved.delete(video.id);
-    else saved.add(video.id);
-    const persisted = writeStorage('sloka-saved', JSON.stringify([...saved]));
-    syncSave();
-    renderNavigation(location.hash);
-    if (!persisted && saved.has(video.id)) status.textContent = 'Saved for this visit.';
-    else status.textContent = saved.has(video.id) ? 'Added to Saved.' : 'Removed from Saved.';
-  });
-  actions.append(copy, save);
-
-  primary.append(stage, ...(help.childNodes.length ? [help] : []), info, actions, status);
-  const key = prayerKey(video.id);
-  const alternative = key && videos.find(item => item.k !== video.k && prayerKey(item.id) === key);
-  if (alternative) {
-    const label = alternative.k === 'short' ? 'Also as a Short' : 'Also as a full video';
-    const other = link(route('watch', alternative.id), 'button format-link');
-    other.append(icon(alternative.k === 'short' ? 'shorts' : 'play'), element('span', '', label), icon('arrow'));
-    primary.append(other);
-  }
-  const detail = video.x ? description(video) : null;
-  if (detail) primary.append(detail.section);
-  layout.append(primary);
-
-  const related = relatedVideos(video);
-  if (related.length) {
-    const next = element('aside', 'up-next');
-    const heading = element('h2', '', 'Up next');
-    heading.id = 'up-next-title';
-    next.setAttribute('aria-labelledby', heading.id);
-    next.append(heading, ...related.map(item => card(item, true)));
-    layout.append(next);
-  }
-  main.append(layout);
-  if (detail) {
-    const measure = () => {
-      detail.toggle.hidden = detail.lines.clientHeight >= detail.lines.scrollHeight &&
-        detail.lines.classList.contains('collapsed');
-    };
-    measure();
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(measure);
-      observer.observe(detail.lines);
-      return () => observer.disconnect();
-    }
-  }
-  return null;
-}
-
-function normalize(value) {
-  return String(value || '').toLowerCase().normalize('NFD')
-    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
-    .normalize('NFC');
-}
-
-function search(query) {
-  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
-  if (!terms.length) return [];
-  return videos.filter(video => {
-    const fields = [video.t, video.te, video.g, video.x].map(normalize);
-    return terms.every(term => fields.some(field => field.includes(term)));
-  });
-}
-
-function resolveRoute() {
-  const hash = location.hash || '#/';
-  const match = /^#\/([^/]*)(?:\/([^/]*))?$/.exec(hash);
-  if (!match) return { section: 'missing' };
-  try {
-    return { section: match[1], value: match[2] == null ? undefined : decodeURIComponent(match[2]) };
-  } catch {
-    return { section: 'missing' };
-  }
-}
-
-let cleanUp = null;
-function render(focus = false) {
-  const { section, value } = resolveRoute();
-  let title = '';
-  cleanUp?.();
-  cleanUp = null;
-  main.replaceChildren();
-  closeMenu();
-  if (!mobile.matches) menu.setAttribute('aria-expanded', String(!document.body.classList.contains('rail-collapsed')));
-  renderNavigation(route(section, value));
-  searchInput.value = section === 'search' ? value || '' : '';
-
-  if (section === '' && value == null) {
-    renderHome();
-  } else if (section === 'shorts' && value == null) {
-    title = 'Shorts';
-    renderListing(title, shorts, 'Short prayers will appear here when they are available.', 'short-grid');
-  } else if ((section === 'set' || section === 'deity') && value) {
-    title = value;
-    const field = section === 'set' ? 'set' : 'g';
-    renderListing(title, videos.filter(video => video[field] === value), 'Browse the home page to explore other prayers.');
-  } else if (section === 'search' && value) {
-    title = 'Search results for “' + value + '”';
-    renderListing(title, search(value), 'Try a different spelling, a deity name, or a word from the prayer.');
-  } else if (section === 'saved' && value == null) {
-    title = 'Saved videos';
-    const list = [...saved].reverse().map(id => byId.get(id)).filter(Boolean);
-    renderListing(title, list, 'Use Save on a video’s watch page to add it here.');
-  } else if (section === 'watch' && byId.has(value)) {
-    const video = byId.get(value);
-    title = video.t;
-    cleanUp = renderWatch(video);
-  } else {
-    title = section === 'watch' ? 'Video unavailable' : 'Page unavailable';
-    main.append(emptyState(title, 'Browse the library to find a prayer.'));
-  }
-  document.title = title ? title + ' | Sloka Library' : 'Sloka Library';
-  if (focus) {
-    window.scrollTo(0, 0);
-    main.focus({ preventScroll: true });
-  }
-}
-
-document.querySelector('.skip-link').addEventListener('click', event => {
-  event.preventDefault();
-  main.focus();
-  main.scrollIntoView({ block: 'start' });
-});
-rail.addEventListener('click', event => {
-  const anchor = event.target.closest('a');
-  if (anchor && anchor.hash === (location.hash || '#/') && mobile.matches) {
-    closeMenu();
-    main.focus({ preventScroll: true });
-  }
-});
-document.querySelector('#search-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const value = searchInput.value.trim();
-  if (!value) return;
-  const destination = route('search', value);
-  if (location.hash === destination) main.focus();
-  else location.hash = destination;
-});
-window.addEventListener('hashchange', () => render(true));
-render();
