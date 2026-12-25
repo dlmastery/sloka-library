@@ -437,12 +437,15 @@ function relatedVideos(video) {
 
 // Google Drive's player needs some seconds and starts on a black frame. Until it plays, the clear picture stays on top.
 // Once the player is ready the picture lets the tap through, so one tap starts the video.
+let drivePlayersOpened = 0;
 function coverWhileLoading(stage, iframe, video) {
+  // The first Drive video of a visit loads Google's whole player and needs longest.
+  const settle = drivePlayersOpened++ ? 6500 : 9000;
   const cover = element('div', 'player-cover');
   const image = element('img');
   image.src = thumbnailURL(video);
   image.alt = '';
-  const label = element('span', 'player-cover-label', 'Loading the video');
+  const label = element('span', 'player-cover-label', 'Loading the video, about 10 seconds');
   label.setAttribute('role', 'status');
   cover.append(image, element('span', 'player-cover-play'), label);
   stage.append(cover);
@@ -450,13 +453,15 @@ function coverWhileLoading(stage, iframe, video) {
     cover.classList.add('ready');
     label.textContent = 'Tap to play';
   };
-  iframe.addEventListener('load', () => setTimeout(ready, 3500), { once: true });
-  setTimeout(ready, 15000);
+  iframe.addEventListener('load', () => setTimeout(ready, settle), { once: true });
+  setTimeout(ready, 20000);
   const watch = setInterval(() => {
     if (!cover.isConnected) return clearInterval(watch);
     if (document.activeElement === iframe) {
       clearInterval(watch);
       cover.classList.add('gone');
+      const hint = document.querySelector('.player-help span');
+      if (hint) hint.textContent = 'Still dark? Tap the play button once more, or';
       setTimeout(() => cover.remove(), 900);
     }
   }, 150);
