@@ -51,3 +51,94 @@
 @media print{.hy .pg2:has(#toc){display:none}}
 .hy .opts button{flex-wrap:wrap;gap:2px 12px}.hy .opts b,.hy .opts span{overflow-wrap:anywhere;min-width:0;text-align:start}
 .hy .tiles button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+
+/* hymn book refinements (scoped strictly under .hy) */
+.hy .hy-vhead{display:grid;justify-items:center;gap:6px;margin-bottom:4px}
+.hy .hy-vem{width:54px;height:54px;display:block}
+.hy .hy-vno{display:inline-flex;align-items:center;gap:10px;padding:3px 16px;border-radius:999px;border:1px solid #dcc49a;background:#fffaf0cc;color:#7d5648;font-size:15px;line-height:1.4}
+.hy .hy-vno .hy-vn{display:inline-flex;align-items:center;gap:8px}
+.hy .hy-vno .tl,.hy .hy-vno .el{display:inline!important;font-size:14.5px;line-height:1.4;margin:0}
+[data-lang=te] .hy .hy-vno .el,[data-lang=en] .hy .hy-vno .tl{display:none!important}
+.hy .hy-vno small{font:600 13.5px/1 Mukta,sans-serif;color:#8b0f2f;padding-inline-start:10px;border-inline-start:1px solid #dcc49a}
+.hy .spread[data-tab=verses] .vs .pin{justify-content:center;gap:16px}
+.hy .spread[data-tab=verses] .r .pin{justify-content:center}
+.hy .hv .vl{font-size:clamp(25px,2.3vw,36px);line-height:1.72}
+.hy .hv.long .vl{font-size:clamp(20px,1.8vw,27px);line-height:1.68}
+.hy .hv2 .vl{font-size:clamp(19px,1.5vw,22px);line-height:1.74;color:#b0601a;padding:2px 12px}
+.hy .hv3 .vl{font:italic 17px/1.6 Mukta,"Noto Sans",sans-serif;color:var(--soft);padding:0 12px}
+.hy .vl{overflow-wrap:normal;word-break:normal}
+.hy .hm{display:grid;gap:14px;align-content:center;text-align:center;max-width:34ch;margin:auto}
+.hy .hmt{font-size:clamp(20px,1.55vw,23px)!important;line-height:1.85!important;color:#33130f}
+.hy .hme{font-size:clamp(18px,1.35vw,20.5px)!important;line-height:1.72!important;color:#4f2a1f;border-top:1.5px solid var(--line);padding-top:14px;margin-top:4px}
+.hy .hm .orn{margin-top:6px}
+/* even centred word cards in the style of the names book */
+.hy .wh{border-top:0;padding-top:0;margin-bottom:4px;font-size:21px;color:#8b0f2f}
+.hy .wh small{font-size:15px;color:var(--soft)}
+.hy .hws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;align-items:stretch}
+.hy .hw1,.hy .hw1.lg,.hy .hw1.xlg{grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;background:#fffaf0;border-radius:12px;border-inline-start:0;border-top:5px solid var(--k);padding:14px 10px 15px;box-shadow:0 3px 10px #6b3a1024;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+.hy .hw1 b.sa{font-weight:400;font-size:clamp(20px,1.8vw,26px);line-height:1.38;color:#7a1128;margin:0;white-space:normal}
+.hy .hw1.lg b.sa{font-size:clamp(16px,1.35vw,20px);line-height:1.38}
+.hy .hw1.xlg b.sa{font-size:clamp(14px,1.12vw,17px);line-height:1.4}
+.hy .hw1 .tx{font-size:16px!important;line-height:1.5!important;color:#b0601a;margin:0}
+.hy .hw1.lg .tx,.hy .hw1.xlg .tx{font-size:14.5px!important;line-height:1.45!important}
+.hy .hw1 .opn{font-size:14.5px;line-height:1.4;color:var(--soft);margin:0;padding:1px 8px;border-radius:6px;background:#f5e6c670}
+.hy .hw1 strong{margin-top:4px;display:grid;gap:2px;font-weight:600;line-height:1.42}
+.hy .hw1 strong .tl{font-size:15.5px!important;line-height:1.5!important;color:#33130f}
+.hy .hw1 strong .el{font-size:14.5px!important;line-height:1.42!important;color:#5a3022;margin:0;font-weight:500}
+/* lotus & rhythm */
+.hy .spread[data-tab=lotus] .r .pin,.hy .spread[data-tab=rhythm] .r .pin{justify-content:center}
+.hy .hy-pno{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:16px;font-weight:600}
+.hy .hy-pno .tl,.hy .hy-pno .el{display:inline!important}
+[data-lang=te] .hy .hy-pno .el,[data-lang=en] .hy .hy-pno .tl{display:none!important}
+.hy .petal button.gold{justify-self:start;margin-top:4px}
+/* introduction: large first sentence, short comfortable paragraphs */
+.hy .hy-intro{display:grid;gap:9px;align-content:start}
+.hy .hy-lead{font-size:clamp(18.5px,1.45vw,21px)!important;line-height:1.6!important;color:#3a1420;margin:0}
+.hy .hy-lead.tl{color:#6a1828}
+.hy .hy-lead.el{border-top:1.5px solid var(--line);padding-top:10px;margin-top:4px;color:#4a251c}
+.hy .hy-ip{font-size:15.5px!important;line-height:1.58!important;color:#4f2e24;margin:0}
+.hy .hy-ip.tl{font-size:15.5px!important;line-height:1.66!important}
+.hy .hy-ip.el{color:#5e3c30}
+.hy .spread[data-tab=intro] .pin{padding-top:24px;padding-bottom:24px;gap:12px}
+/* phone 390px: one column cards when narrow, no horizontal overflow */
+@media(max-width:600px){
+ .hy .hy-vem{width:46px;height:46px}
+ .hy .hv .vl{font-size:clamp(22px,5.8vw,28px)}
+ .hy .hv.long .vl{font-size:clamp(18.5px,4.9vw,23px)}
+ .hy .hmt{font-size:19px!important;line-height:1.75!important}
+ .hy .hme{font-size:17.5px!important}
+ .hy .hws{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .hy .hw1,.hy .hw1.lg,.hy .hw1.xlg{padding:11px 8px 12px}
+ .hy .hy-lead{font-size:18px!important}
+ .hy .hy-ip,.hy .hy-ip.tl{font-size:15.5px!important}
+}
+@media(max-width:480px){
+ .hy .hws{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:10px}
+ .hy .hw1 b.sa{font-size:22px}
+ .hy .hw1.lg b.sa{font-size:19px}
+ .hy .hw1.xlg b.sa{font-size:16.5px}
+ .hy .hw1 .tx,.hy .hw1.lg .tx,.hy .hw1.xlg .tx{font-size:15.5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hy .wheel .turn{animation:none!important}
+ .hy .wheel .pt,.hy .rh path,.hy .beats span,.hy .beats i,.hy .vl{transition:none!important}
+}
+@media print{
+ .hy .hy-vem{width:14mm;height:14mm}
+ .hy .hy-vno{font-size:9.5pt;padding:1mm 4mm}
+ .hy .hv .vl{font-size:15pt!important;line-height:1.5}
+ .hy .hv.long .vl{font-size:12.5pt!important}
+ .hy .hmt,.hy .hme{font-size:10.5pt!important;line-height:1.55!important}
+ .hy .hws{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:3mm}
+ .hy .hw1,.hy .hw1.lg,.hy .hw1.xlg{border-inline-start:0;border-top:2.5pt solid var(--k);padding:3mm 2.5mm;break-inside:avoid}
+ .hy .hw1 b.sa{font-size:12.5pt}
+ .hy .hw1.lg b.sa{font-size:10.5pt}
+ .hy .hw1.xlg b.sa{font-size:9pt}
+ .hy .hw1 .tx,.hy .hw1 strong .tl,.hy .hw1 strong .el{font-size:8.5pt!important}
+ .hy .hy-lead{font-size:10.5pt!important;line-height:1.45!important}
+ .hy .hy-ip,.hy .hy-ip.tl{font-size:9pt!important;line-height:1.42!important}
+ .hy .rh path{stroke:#5a64a8}
+}
+.hy .wh{display:block;text-align:center;align-self:stretch}.hy .wh small,.hy .wh .wsub{display:block;margin-top:.15em;font-size:.72em;font-weight:500;opacity:.75;white-space:nowrap}.hy .wh small *{display:inline}
+.hy .wh small [lang=te]{margin-right:.45em}
+.hy .wn>*{margin:0 .22em}
