@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dlmastery.github.io/sloka-library/sitemap.xml
