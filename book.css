@@ -34,3 +34,6 @@
 .spread[data-tab=how] .pin,.spread[data-tab=practise] .pin,.spread[data-tab=hymn] .pin,.spread[data-tab=words] .r .pin{justify-content:flex-start;padding-top:22px}
 
 @media print{.fullp{max-height:176mm}.nimg{max-height:80mm}}
+
+.bx{overflow:clip}.side{position:sticky;top:50vh;align-self:start;margin-top:180px}.occ.one{grid-template-columns:1fr}.occ.one>div{display:grid;grid-template-columns:104px 1fr;column-gap:18px;text-align:start;align-items:start}.occ.one .em{grid-row:1/4;margin:0}
+@media(max-width:700px){.bbar .seg{display:none}.bbar nav{-webkit-mask-image:linear-gradient(90deg,#000 86%,#0000);mask-image:linear-gradient(90deg,#000 86%,#0000);padding-right:40px}.bbar nav button{padding:6px 12px}.occ.one>div{grid-template-columns:76px 1fr}}
