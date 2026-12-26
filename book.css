@@ -142,3 +142,4 @@
 .hy .wh{display:block;text-align:center;align-self:stretch}.hy .wh small,.hy .wh .wsub{display:block;margin-top:.15em;font-size:.72em;font-weight:500;opacity:.75;white-space:nowrap}.hy .wh small *{display:inline}
 .hy .wh small [lang=te]{margin-right:.45em}
 .hy .wn>*{margin:0 .22em}
+.hy .petal .nm{overflow-wrap:normal;word-break:keep-all;max-width:100%}.hy .petal :is(.nm3,.m,p){overflow-wrap:anywhere}.hy .petal .nm{overflow-wrap:normal}
