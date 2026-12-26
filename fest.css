@@ -16,3 +16,5 @@
 @media(max-width:1000px){.gay .wrap{grid-template-columns:minmax(0,1fr)}.gorb{order:-1}.gsun{width:min(100%,470px)}}
 
 .gvar{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;min-height:44px}.gvar button{width:44px;padding:0;min-height:44px;font:400 21px/1 "Rozha One",serif}.gvar [aria-pressed=true]{background:var(--gold);color:#260d0f;border-color:var(--gold)}.gvar span{margin-right:6px}
+
+.fhero .fnote{font-size:15px;opacity:.85;max-width:42ch}
