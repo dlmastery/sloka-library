@@ -32,3 +32,10 @@ dialog{border:0;padding:0;background:#0b0f0e;color:#f1ece2;max-width:min(96vw,10
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .grah-title,.grah-kicker{display:none!important}.graha-heading{margin-top:0!important}.wait b{font-weight:600}#vmore{margin-top:24px}
 #vids small{display:block;font-size:14px;color:var(--mut)}#vids .th{aspect-ratio:4/5}
+
+#bar{background:#0b0f0e}section{padding:clamp(56px,6vw,92px) 0}#dm{position:static;display:inline-block;margin-bottom:14px}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(46vmin 46vmin at 74% 36%,#7a1a1f8c,transparent 70%),radial-gradient(70vmin 30vmin at 74% 78%,#c79a4b2e,transparent 70%);pointer-events:none}.hero{position:relative}.hero>*{position:relative}.heroP img{width:min(520px,100%,54vh)}
+#ar{max-width:640px}#arH{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#0b0f0ecc;color:#f1ece2;padding:6px 18px;border-radius:6px;white-space:nowrap;transition:opacity .5s;pointer-events:none}#ar.moved #arH{opacity:0}
+#reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:none;width:min(1500px,100% - 24px);margin:20px auto 44px;height:auto}#reel>div{position:relative;overflow:hidden;aspect-ratio:3/4;background:#000}#reel img{object-position:50% 40%}@media(max-width:699px){#reel{grid-template-columns:1fr}#reel>div+div{display:none}}
+.graha-layout{align-items:start!important}.graha-title{display:none!important}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 34px}.trio img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}
+#vimg{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 62%;margin-bottom:14px}#map[hidden]{display:none}#map{background:#c5cec1}#mails span{display:block;margin-bottom:8px;font-size:16px;color:var(--mut)}#mails a{display:block;color:var(--ink);font-size:18px}
+@media(max-width:560px){.grah-picks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible!important}.grah-pick{min-width:0!important;width:auto!important}}
