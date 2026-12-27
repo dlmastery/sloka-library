@@ -48,3 +48,4 @@ details.more{margin:var(--s5) 0;background:var(--sandal);border-radius:var(--r);
 .group{display:block;text-decoration:none;color:var(--ink);background:#fff;border-radius:60px 60px var(--r) var(--r);border-bottom:8px solid var(--zari);padding:var(--s4);text-align:center;box-shadow:var(--shadow);font:400 var(--t-l)/1.4 var(--title)}.group i{display:block;font-style:normal;font-size:2.6rem;line-height:1.5}.group small{display:block;font:700 1rem var(--text);color:var(--copper)}
 .groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4)}@media(max-width:1250px){.groups{grid-template-columns:repeat(auto-fill,minmax(min(180px,45%),1fr))}}
 .tile b,.tile span,.vdoor,.group{overflow-wrap:anywhere}.tile b{line-height:1.4}
+main span.te,main span.en,main b{white-space:normal}

@@ -11,7 +11,8 @@ const icon=on.length?compass(on,x.k==='text'?'#9c4418':no?'#d2641b':'#168a52'):`
 return `<article class="rc ${cl}">${icon}<p>${B(esc(x.te),esc(x.en))}</p></article>`}
 const cards=a=>`<div class="cards">${a.map(card).join('')}</div>`;
 function split(a){const r=a.filter(x=>x.k==='rule'),t=a.filter(x=>x.k==='text'),y=r.filter(x=>!NEG.test(x.en)),n=r.filter(x=>NEG.test(x.en));
-return (y.length?`<h2 class="sec">${B('ఇలా మంచిది','Do')}</h2>${cards(y)}`:'')+(n.length?`<h2 class="sec">${B('ఇవి వద్దు','Avoid')}</h2>${cards(n)}`:'')+(t.length?more(B('పూర్తి వివరణ','The full explanation')+` (${t.length})`,cards(t),!r.length):'')}
+const T=[[y,'✓',B('ఇలా మంచిది','Do')],[n,'✕',B('ఇవి వద్దు','Avoid')],[t,'❖',B('వివరణ','Explanation')]].filter(x=>x[0].length);
+return `<div class="tabs"><div class="pills" role="tablist">${T.map((x,i)=>`<button class="pill" role="tab" data-tab="${i}" aria-pressed="${!i}">${x[1]} ${x[2]} <small>${x[0].length}</small></button>`).join('')}</div>${T.map((x,i)=>`<div data-pane="${i}"${i?' hidden':''}>${cards(x[0])}</div>`).join('')}</div>`}
 const more=(h,body,open)=>`<details class="more"${open?' open':''}><summary>${h}</summary>${body}</details>`;
 const img=k=>`img/${D.pics[k]||D.pics.what}`;
 const door=([href,k,te,en])=>`<a class="vdoor" href="${href}"><span class="pic"><img src="${img(k)}" alt="" loading="lazy"></span>${B(te,en)}</a>`;
@@ -35,14 +36,14 @@ what:()=>{const w=by('what'),els=[['🌍','భూమి','Earth',/EARTH/i],['�
 let cur=-1;const groups=els.map(()=>[]),intro=[];w.forEach(x=>{const i=els.findIndex(e=>e[3].test(x.en));if(i>=0)cur=i;if(cur>=0&&(i>=0||x.src===w.find(y=>els[cur][3].test(y.en)).src))groups[cur].push(x);else intro.push(x)});
 const story=by('purusha');
 return{html:back()+banner('what','వాస్తు అంటే ఏమిటి','What is Vastu','ప్రకృతిలోని ఐదు భూతాలతో ఇంటిని కలిపే శాస్త్రం.','The science that joins a house with the five elements of nature.')+`<h2 class="sec">${B('పంచభూతాలు','The five elements')}</h2><div class="chiprow">${els.map((e,i)=>`<button class="tile" data-el="${i}" aria-pressed="${i===0}"><span style="font-size:2.6rem">${e[0]}</span><b>${B(e[1],e[2])}</b></button>`).join('')}</div><div id="elt"></div>
-<h2 class="sec">${B('వాస్తు పురుషుని కథ','The story of the Vastu Purusha')}</h2><div class="q" id="story"></div>`+more(B('వాస్తు: పరిచయం','About Vastu'),cards(intro),1)+more(B('ఎనిమిది దిక్కులు','The eight directions'),cards(by('directions'))),
+<h2 class="sec">${B('వాస్తు పురుషుని కథ','The story of the Vastu Purusha')}</h2><div class="q" id="story"></div>`+more(B('వాస్తు: పరిచయం','About Vastu'),cards(intro))+more(B('ఎనిమిది దిక్కులు','The eight directions'),cards(by('directions'))),
 init:()=>{const show=i=>{$('#elt').innerHTML=cards(groups[i]);d.querySelectorAll('[data-el]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.el===i))};show(0);d.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>show(+b.dataset.el));
 let p=0;const pg=()=>{const x=story[p];$('#story').innerHTML=`<p style="font-size:var(--t-m);max-width:40em;margin:auto">${B(esc(x.te),esc(x.en))}</p><div class="pills"><button class="pill" data-s="-1">‹</button><span class="pill">${p+1} / ${story.length}</span><button class="pill" data-s="1">›</button></div>`;$('#story').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{p=(p+ +b.dataset.s+story.length)%story.length;pg()})};pg()}}},
 plot:()=>{const S=D.shapes,V={good:['శుభం','Good'],cond:['షరతులతో','With conditions'],bad:['ప్రతికూలం','Unfavourable']};
 const svg=(s,v)=>`<svg class="${v}" viewBox="0 0 100 100" role="img" aria-label="${s[3]}">${S.svg[s[0]].replace(/class="mark"/g,'class="mk"')}</svg>`;
 return{html:back()+banner('plot','స్థలం, దాని ఆకారం','Plot and its shape','కొనే ముందు ఆకారం, మూలలు, పల్లం చూడండి.','Before buying, look at the shape, the corners and the slope.')+`<h2 class="sec">${B('ఆకారాలు','Shapes')}</h2><div id="shape"></div><div class="pills">${Object.entries(V).map(([k,v])=>`<button class="pill" data-v="${k}">${B(...v)}</button>`).join('')}</div><div class="chiprow" id="shapes"></div>
 <h2 class="sec">${B('పెరిగిన, తగ్గిన మూలలు','Extended and cut corners')}</h2><div id="ext"></div><div class="chiprow">${D.ext.map((e,i)=>`<button class="tile ${e[3]}" data-x="${i}">${extSvg(e)}<b>${B(e[0]==='NE'?'ఈశాన్యం':e[0]==='NW'?'వాయవ్యం':e[0]==='SE'?'ఆగ్నేయం':'నైరుతి',e[0])} ${e[2]==='out'?B('పెరుగు','out')+' '+e[1]:B('తగ్గు','cut')}</b></button>`).join('')}</div>
-<h2 class="sec">${B('స్థలం కొనుగోలు: నియమాలు','Buying land: the rules')}</h2>`+split(by('plot'))+`<h2 class="sec">${B('పల్లం, నేల, తవ్వకం','Slope, soil and digging')}</h2>`+split(by('soil'))+note,
+<h2 class="sec">${B('స్థలం కొనుగోలు: నియమాలు','Buying land: the rules')}</h2>`+more(B('స్థలం ఎంపిక','Choosing the land')+` (${by('plot').length})`,split(by('plot')))+more(B('పల్లం, నేల, తవ్వకం','Slope, soil and digging')+` (${by('soil').length})`,split(by('soil')))+note,
 init:()=>{const show=id=>{const s=S.list.find(x=>x[0]===id),v=s[1];$('#shape').innerHTML=`<div class="show">${svg(s,v)}<div><h3>${B(s[3],s[2])}</h3><span class="verdict ${v}">${B(...V[v])}</span><p>${B(s[5],s[4])}</p></div></div>`;d.querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===id))};
 const list=v=>{d.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#shapes').innerHTML=S.list.filter(s=>s[1]===v).map(s=>`<button class="tile" data-sh="${s[0]}">${svg(s,v)}<b>${B(s[3],s[2])}</b></button>`).join('');d.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>show(b.dataset.sh));show(S.list.find(s=>s[1]===v)[0])};
 d.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>list(b.dataset.v));list('good');
@@ -102,5 +103,6 @@ if(kind==='out'){ // square 20..80, a strip added past one side at that corner
 const P4={NE:'M15 15H55L85 45V85H15Z',NW:'M45 15H85V85H15V45Z',SE:'M15 15H85V55L55 85H15Z',SW:'M15 15H85V85H45L15 55Z'}[c];
 return `<svg class="${v}" viewBox="0 0 100 100"><path class="land" d="${P4}"/><text x="50" y="55" text-anchor="middle" font-size="14" font-weight="700">N↑</text></svg>`}
 addEventListener('hashchange',go);go();
-d.addEventListener('click',e=>{const l=e.target.closest('[data-setlang]');if(l)localStorage.vlang=l.dataset.setlang});if(localStorage.vlang)setLang(localStorage.vlang);
+d.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){const w=t.closest('.tabs');w.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b===t));w.querySelectorAll('[data-pane]').forEach(x=>x.hidden=x.dataset.pane!==t.dataset.tab)}
+const l=e.target.closest('[data-setlang]');if(l)localStorage.vlang=l.dataset.setlang});if(localStorage.vlang)setLang(localStorage.vlang);
 })();
