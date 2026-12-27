@@ -143,3 +143,5 @@
 .hy .wh small [lang=te]{margin-right:.45em}
 .hy .wn>*{margin:0 .22em}
 .hy .petal .nm{overflow-wrap:normal;word-break:keep-all;max-width:100%}.hy .petal :is(.nm3,.m,p){overflow-wrap:anywhere}.hy .petal .nm{overflow-wrap:normal}
+.hmt{transition:background .3s}.hmt.told{background:#f9d98a;box-shadow:0 0 0 8px #f9d98a;border-radius:4px}
+.tpage h1{width:100%;min-width:0}
