@@ -1,7 +1,7 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),enc=encodeURIComponent,main=$('#main'),root=document.documentElement;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sloka-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sloka-'+k,JSON.stringify(v))}catch{}}};
-const base=v=>v.n?v.id:v.id.replace(/-[sv]$/,''),byId=new Map(VIDEOS.map(v=>[v.id,v])),dt=k=>DEITIES[k]||{en:k,te:'',c:'#a5241c',f:28},len=s=>s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
+const base=v=>v.id.replace(/-[sv]$/,''),byId=new Map(VIDEOS.map(v=>[v.id,v])),dt=k=>DEITIES[k]||{en:k,te:'',c:'#a5241c',f:28},len=s=>s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
 // one entry for each prayer; its Short and full video belong together
 const PRAYERS=[];{const m=new Map();for(const v of VIDEOS){const b=base(v);if(!m.has(b)){const p={b,v:{}};m.set(b,p);PRAYERS.push(p)}const p=m.get(b);p.v[v.k]=v;p.x??=v}}
 const pBy=new Map(PRAYERS.map(p=>[p.b,p])),pick=p=>p.v.short||p.v.video;
