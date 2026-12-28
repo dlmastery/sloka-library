@@ -173,3 +173,5 @@ html.still *{animation:none!important}
 
 .more{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 0 6px;flex-wrap:wrap}.more[hidden],.more button[hidden]{display:none}.more button{font:inherit;font-weight:700;min-height:46px;padding:8px 26px;border-radius:99px;border:2px solid #f5b92c;background:#f5b92c;color:#3a1206;cursor:pointer;display:flex;gap:10px;align-items:baseline}.more button:hover{filter:brightness(1.07)}.more small{font-weight:600}
 @media(min-width:900px){.scin:has(.more:not([hidden])){align-items:start}.scin:has(.more:not([hidden])) .shrine{position:sticky;top:calc(var(--hh,90px) + 16px)}}
+/* ---- vastu and jyotisham in the left menu */
+#rv small{display:block;font:14px/1.5 "Noto Sans Telugu",Mandali,sans-serif;opacity:.8}#rv nav a{padding-left:24px!important}.vidya{min-height:70vh}
