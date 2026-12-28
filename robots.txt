@@ -1,3 +1,6 @@
+# Search engines and answer engines are welcome.
 User-agent: *
 Allow: /
+Disallow: /drafts/
+
 Sitemap: https://slokas.org/sitemap.xml

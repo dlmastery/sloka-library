@@ -1,0 +1,32 @@
+# Sloka Library
+
+> A free, non-profit library of Hindu prayers at https://slokas.org/ : slokas, names of the gods (namavali), hymns (stotras), Gayatri mantras and beeja mantras. Each prayer has the Sanskrit text, a Telugu reading, English letters (IAST), and the meaning in Telugu and English.
+
+Each prayer has its own plain page with the full text, when and how it is chanted, and common questions. Benefits are described as tradition and devotees describe them. They are not medical or money promises. Explanations are written with the help of AI and then checked; they are not quotations from scripture. Families and gurus may follow other customs.
+
+## Sections
+
+- [Names of the gods](https://slokas.org/names/): lists of 8, 12, 16, 108 and 1000 names with the meaning of each name
+- [Hymns](https://slokas.org/hymns/): stotras, ashtakams and kavachams, verse by verse
+- [Slokas](https://slokas.org/slokas/): short prayers for daily life with word by word meaning
+- [Gayatri mantras](https://slokas.org/gayatri/): the Gayatri mantras of many gods and goddesses
+- [Beeja mantras](https://slokas.org/beeja-mantras/): seed mantras, their sound, meaning and customs
+- [Gods](https://slokas.org/gods/): everything arranged by god or goddess
+
+## Often looked for
+
+- [108 Names of Lakshmi](https://slokas.org/names/lakshmi-108-names/)
+- [1000 Names of Vishnu](https://slokas.org/names/vishnu-1000-names/)
+- [1000 Names of Lalita](https://slokas.org/names/lalita-1000-names/)
+- [108 Names of Shiva](https://slokas.org/names/shiva-108-names/)
+- [108 Names of Ganesha](https://slokas.org/names/ganesha-108-names/)
+- [108 Names of Hanuman](https://slokas.org/names/hanuman-108-names/)
+- [Hanuman Chalisa](https://slokas.org/hymns/hanuman-chalisa/)
+- [Adityahrdayam](https://slokas.org/hymns/aditya-hrdayam/)
+- [Vakratunda Mahakaya](https://slokas.org/slokas/vakratunda-mahakaya/)
+- [Ganesha Gayatri Mantra](https://slokas.org/gayatri/ganesha-gayatri-mantra/)
+- [How to chant a beeja mantra](https://slokas.org/beeja-mantras/how-to-chant/)
+
+## All addresses
+
+- [Sitemap](https://slokas.org/sitemap.xml)
