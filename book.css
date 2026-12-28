@@ -199,3 +199,7 @@ html[data-lang=te] :is(.bjhero,.bjfam,.bjwhy,.bjnum,.bjch) .el,html[data-lang=en
 .mc{grid-template-columns:88px minmax(0,1fr)}
 .mt{padding:13px 14px}}
 .bjfam .door::after{inset:20% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--d),#000 45%) 62%)}
+/* ---- what it is prayed for, on every page */
+.whyb .bjic{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 12px;margin-bottom:28px}.whyb .bjic small{color:var(--soft);font-size:14px;margin-top:-6px}.whyb .mt strong{font-size:20px;line-height:1.25}.whyb .mt q{quotes:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;margin-top:8px;padding-top:9px;border-top:1px solid var(--line);font-size:16.5px;line-height:1.4}.whyb .mt q svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.whyb .mt q .tl,.whyb .mt q .el{display:block}.whyb .mt q .el{color:var(--soft)}.whyb .wn{margin:22px 0 0;color:var(--soft);font-size:16px}.whyb .bjic button svg{color:light-dark(var(--c),#ffd58a)}.whyb .bjic [aria-pressed=true] svg{color:#ffe2a3}
+.whyb .mt q::before,.whyb .mt q::after{content:none}.whyb .bjic svg{width:88px;padding:17px}.whyb .mcs{grid-template-columns:repeat(auto-fill,minmax(min(100%,305px),1fr))}
+@media(max-width:1100px){.whyb .bjic{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.whyb .bjic{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}.whyb .bjic button{font-size:15px}}
