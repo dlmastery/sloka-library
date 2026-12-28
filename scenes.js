@@ -1,0 +1,55 @@
+// Story and scene paintings: one on a page, only where the subject truly matches. They are extra pictures; the deity pictures in pics/ stay as they are.
+window.SCENE=(()=>{
+// key: [Telugu title, English title, Telugu line, English line]
+const P={
+'narasimha':['నరసింహస్వామి, ప్రహ్లాదుడు','Narasimha and Prahlada','స్తంభం నుండి వచ్చిన స్వామి, ఎదుట చేతులు జోడించిన బాల భక్తుడు ప్రహ్లాదుడు.','The Lord has come out of the pillar, and the child Prahlada stands before him with folded hands.'],
+'radha-krishna':['వెన్నెలలో రాధాకృష్ణులు','Radha and Krishna by moonlight','పున్నమి రాత్రి కృష్ణుని వేణుగానం, పక్కన రాధ.','Krishna plays the flute on a full moon night, with Radha beside him.'],
+'butter-krishna':['వెన్నదొంగ కృష్ణుడు','Krishna, the butter thief','స్నేహితుల భుజాలపై నిలబడి ఉట్టిలోని వెన్న అందుకుంటున్న బాలకృష్ణుడు.','The child Krishna stands on his friends\u2019 shoulders to reach the butter pot.'],
+'rama-forest':['సీతారాములు, హనుమంతుడు','Rama, Sita and Hanuman','సీతారాముల సన్నిధిలో, రాముని పాదాల వద్ద హనుమంతుడు.','Hanuman at the feet of Rama, in the company of Sita and Rama.'],
+'rama-home':['ఇంటికి విచ్చేసిన సీతారాములు','Rama and Sita visit a home','దీపాలు, ముగ్గు, తోరణంతో సీతారాములకు స్వాగతం.','A family welcomes Rama and Sita with lamps, a muggu and a garland on the door.'],
+'churning':['క్షీరసాగర మథనం','The churning of the ocean','కూర్మావతారం మందర పర్వతాన్ని మోయగా, సముద్రం నుండి లక్ష్మీదేవి ఆవిర్భవించింది.','Vishnu as the tortoise Kurma bears the mountain, and Lakshmi rises from the ocean.'],
+'shiva-dance':['కైలాసంపై శివపార్వతుల నృత్యం','Shiva and Parvati dance on Kailasa','సంధ్యవేళ శివుని నాట్యం, డమరుకం, త్రిశూలం, తోడుగా పార్వతి, గణాల సందడి.','Shiva dances at dusk with drum and trident, while Parvati and the ganas join him.'],
+'ratha-saptami':['రథసప్తమి: సూర్యరథంపై శ్రీనివాసుడు','Ratha Saptami: the Lord on the sun chariot','ఏడు గుర్రాల సూర్యప్రభ వాహనంపై వేంకటేశ్వరస్వామి.','Venkateswara rides the sun chariot drawn by seven horses.'],
+'temple-hill':['కొండపై కోవెల','The temple on the hill','మెట్ల దారి మెల్లగా కోవెలకు తీసుకువెళుతుంది.','A path of steps leads gently up to the temple.'],
+'darshan':['దర్శనం','Darshan','తెరిచిన ఆలయ ద్వారాల నుండి వెలుగు.','Light pours from the open temple doors.'],
+'devotion':['భజన','Devotion in song','మండపంలో తంబురా, తాళాలు, తాళపత్రాలు, దీపం.','A tambura, cymbals, palm leaf books and a lamp in a temple hall.'],
+'festival':['రథోత్సవం','The temple chariot','అలంకరించిన తేరు వీధిలో సాగుతుంది.','The decorated chariot moves through the street.'],
+'liberation':['మోక్ష ద్వారం','The gate of liberation','హంసలు దివ్య గోపురం వైపు ఎగురుతున్నాయి.','Swans fly towards a gopuram in the sky.'],
+'lila':['కృష్ణ లీల','Krishna\u2019s play','యమునా తీరంలో వెన్న కుండలు, వేణువు, నెమలి పింఛం.','Butter pots, a flute and a peacock feather by the river.'],
+'names':['శంఖం, చక్రం, పద్మం','Conch, discus and lotus','విష్ణువు దివ్య చిహ్నాలు.','The signs of Vishnu.'],
+'plea':['మూసిన తలుపు ముందు దీపం','A lamp before a closed door','తలుపు తెరవమని భక్తుని విన్నపం.','The devotee waits and asks for the door to open.'],
+'praise':['పుష్ప వృష్టి','A shower of flowers','బంగారు గోపురంపై పూల వాన.','Petals rain upon a golden gopuram.'],
+'boat':['సంసార సాగరం','The ocean of life','అలల మధ్య నావ, దూరాన ఒడ్డున దీపం.','A boat among the waves, and a lamp on the far shore.'],
+'surrender':['శరణాగతి','Surrender','దోసిలిలో పద్మాన్ని సమర్పించడం.','A lotus offered in two cupped hands.'],
+'monkey':['మనసు అనే కోతి','The mind, a restless monkey','కొమ్మ నుండి కొమ్మకు దూకే మనసును భగవంతుని వైపు తిప్పాలి.','The mind leaps from branch to branch, and must be turned towards God.'],
+'mother':['అమ్మవారి సన్నిధి','Before the Mother','దీపం, కుంకుమ, పద్మం, అందెలు.','A lamp, kumkuma, a lotus and anklets.']};
+const A=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const img=(k,lazy=true)=>{const x=P[k],wide=k==='temple-hill';return `<img src="scenes/${k}.webp" width="${wide?1280:720}" height="${wide?720:960}"${lazy?' loading="lazy"':''} decoding="async" alt="${A(`${x[1]} (painting). ${x[0]} (చిత్రం)`)}">`};
+const two=(t,e)=>`<span class="tl" lang="te">${t}</span><span class="el">${e}</span>`;
+const words=k=>{const x=P[k];return `<h2>${two(x[0],x[1])}</h2><p>${two(x[2],x[3])}</p><small>${two('చిత్రం','Painting')}</small>`};
+const figure=k=>`<figure class="scn${k==='temple-hill'?' wide':''}" data-scene="${k}">${img(k)}<figcaption>${words(k)}</figcaption></figure>`;
+// ---- which prayer gets which scene: first the prayer itself, then its god
+const PRAYER=[[/^apaduddharana/,'plea'],[/^(shivaparadha_kshamapana|kshama_prarthana|n07_aparadha)/,'boat'],[/venkatesha_(prapatti|karavalamba)/,'surrender'],[/^bhaja_govindam/,'monkey'],[/^akrurakrta_dashavatara/,'churning'],[/pradosha|pradosa|^shiva_tandava/,'shiva-dance'],[/ratha_saptami/,'ratha-saptami'],[/^sita_rama_stotram/,'rama-home'],[/^madhurashtakam/,'lila']];
+const GOD={narasimha:'narasimha',radha:'radha-krishna',krishna2:'radha-krishna',balakrishna:'butter-krishna',rama:'rama-forest',rama2:'rama-forest',hanuman:'rama-forest',hanuman2:'rama-forest',kurma:'churning',nataraja:'shiva-dance'};
+const forPrayer=v=>{if(!v?.id)return;const b=(v.n?v.id:v.id.replace(/-[sv]$/,'')).replace(/^(hymn|names)-/,'');return (PRAYER.find(r=>r[0].test(b))||[])[1]||GOD[v.i]};
+// a painted leaf in the book: after its second spread, so the pages the reader is sent to keep their places
+function book(v,S,spread){const k=forPrayer(v);if(!k||S.length<3||v.i==='x')return S;const tab=(S[1].match(/data-tab="([^"]+)"/)||[])[1]||'open';return [...S.slice(0,2),spread(tab,img(k),`<div class="tpage scnp">${words(k)}</div>`,{lc:'plate'}),...S.slice(2)]}
+// ---- pages
+const DEITY={narasimha:'narasimha',radha:'radha-krishna',krishna2:'radha-krishna',balakrishna:'butter-krishna',rama:'rama-forest',hanuman:'rama-forest',sita:'rama-home',kurma:'churning',lakshmi:'churning',nataraja:'shiva-dance',shivaparvati:'shiva-dance',shiva:'shiva-dance',surya:'ratha-saptami',venkateswara:'ratha-saptami',vishnu:'names',krishna:'lila',lalita:'mother'};
+const FEST={mukkoti:'liberation',rathasaptami:'ratha-saptami',shivaratri:'shiva-dance',holi:'radha-krishna',ramanavami:'rama-home',hanumanjayanti:'rama-forest',narasimhajayanti:'narasimha',gurupurnima:'devotion',varalakshmi:'mother',janmashtami:'butter-krishna',navaratri:'mother',deepavali:'churning',karthika:'shiva-dance'};
+const SET={'Slokas':'devotion','Hymns':'liberation','Names of the gods':'praise','Daily prayers':'darshan'};
+function put(k,sel,where='afterend'){const e=document.querySelector(sel);if(k&&e&&!document.querySelector(`#main [data-scene="${k}"]`))e.insertAdjacentHTML(where,figure(k))}
+function page(a,b){
+ if(!a)return put('temple-hill','#main .mission','beforebegin');
+ if(a==='deity'||a==='books'&&b){const k=Object.keys(DEITY).find(k=>typeof DEITIES!=='undefined'&&DEITIES[k]?.en===b);return put(DEITY[k],'#main #solo')}
+ if(a==='festivals')return b?put(FEST[b],'#main .fone'):put('festival','#main .fhero');
+ if(a==='set')return put(SET[b],'#main .top');
+ if(a==='deities'||a==='all'||a==='shorts')return put('darshan','#main .top');
+ if(a==='books')return put('devotion','#main #libh');
+ if(a==='about')return put('surrender','#main #abt');
+ // quiet and empty states
+ const h=document.querySelector('#main .empty h2')?.textContent||'';
+ if(a==='saved')return put('surrender','#main .empty');
+ if(a==='search')return put('monkey','#main .empty');
+ if(/not here/.test(h))return put('plea','#main .empty')}
+return{page,book,figure,forPrayer,P}})();
