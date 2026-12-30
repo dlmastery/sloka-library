@@ -178,3 +178,5 @@ html.still *{animation:none!important}
 @media(min-width:900px){.sc.solo .scin{align-items:start}.sc.solo .shrine{align-self:start;position:sticky;top:calc(var(--hh,90px) + 16px)}}
 
 #rail summary .rn{font-style:normal;opacity:.72;font-size:14px;font-variant-numeric:tabular-nums}#rail .rgods small{white-space:normal}
+
+.hero .say{container-type:inline-size;min-width:0}.hero h1{font-size:min(clamp(34px,4.6vw,60px),calc(100cqw / var(--w,8) / .65))}
