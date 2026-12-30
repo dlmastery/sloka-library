@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://slokas.org/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://slokas.org/names/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gayatri/</loc><lastmod>2026-12-28</lastmod></url>
@@ -208,11 +208,11 @@
 <url><loc>https://slokas.org/gods/bhudevi/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/bhuvaneshwari/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/brahma/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/brihaspati/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://slokas.org/gods/brihaspati/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/budha/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/chandra/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/chinnamasta/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/gods/dakshinamurti/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://slokas.org/gods/dakshinamurti/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/dattatreya/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/dhanvantari/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/dhumavati/</loc><lastmod>2026-12-30</lastmod></url>
@@ -230,7 +230,7 @@
 <url><loc>https://slokas.org/gods/kama/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/kamadhenu/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gods/kartavirya-arjuna/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/ketu/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://slokas.org/gods/ketu/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/krishna/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/kubera/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/lakshmi/</loc><lastmod>2026-12-30</lastmod></url>
@@ -256,7 +256,7 @@
 <url><loc>https://slokas.org/gods/sai-baba/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/santoshi/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/saraswati/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://slokas.org/gods/shani/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://slokas.org/gods/shani/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/sharabha/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gods/shiva-and-parvati/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/shiva/</loc><lastmod>2026-12-30</lastmod></url>
@@ -269,7 +269,7 @@
 <url><loc>https://slokas.org/gods/tulasi/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/valmiki/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gods/varaha/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/varahi/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://slokas.org/gods/varahi/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/vasavi/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gods/vayu/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gods/venkateswara/</loc><lastmod>2026-12-30</lastmod></url>
@@ -608,6 +608,7 @@
 <url><loc>https://slokas.org/hymns/rt-dakshina-lakshmi-stotram/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-dandapani-pancharathnam/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-daridrya-dahana-shiva-stotram/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/rt-datha-aparadha-kshama-stotram-of-thembe-swami/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-datha-nava-rathna-malika-stotram/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-datha-prarthanaa-chathushka-stotram/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-datha-sthavam/</loc><lastmod>2026-12-30</lastmod></url>
@@ -1092,7 +1093,6 @@
 <url><loc>https://slokas.org/names/bhuvaneshwari-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/brahma-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/brahmacharini-navadurga-12-names/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/names/brihaspati-105-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/brihaspati-guru-25-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/brihaspati-guru-27-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/budha-108-names/</loc><lastmod>2026-12-28</lastmod></url>
@@ -1116,7 +1116,6 @@
 <url><loc>https://slokas.org/names/durga-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/durga-16-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/durga-18-names/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/durga-lakshmi-and-saraswati-108-names/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/names/eighteen-shakti-pithas-18-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/fifteen-nitya-devis-15-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/ganapati-names-beginning-with-ga-108-names/</loc><lastmod>2026-12-28</lastmod></url>
@@ -1130,7 +1129,6 @@
 <url><loc>https://slokas.org/names/ganesha-namashtaka-8-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/ganga-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/ganga-12-names/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/garuda-112-names/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/names/garuda-12-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/gayatri-108-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/gayatri-16-names/</loc><lastmod>2026-12-29</lastmod></url>
@@ -1150,7 +1148,6 @@
 <url><loc>https://slokas.org/names/kartavirya-arjuna-12-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/kartikeya-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/kartikeya-28-names/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/ketu-106-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/ketu-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/ketu-16-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/ketu-25-names/</loc><lastmod>2026-12-28</lastmod></url>
@@ -1170,14 +1167,11 @@
 <url><loc>https://slokas.org/names/lalita-25-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/lalita-300-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/lalita-7-names/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/lalita-sringeri-selection-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/maha-ganapati-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/mahishasura-mardini-108-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/manasa-devi-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/mangala-angaraka-21-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/maruti-16-names/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/medha-dakshinamurti-107-names/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/names/meenakshi-107-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/mookambika-108-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/mrityunjaya-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/nagaraja-108-names/</loc><lastmod>2026-12-28</lastmod></url>
@@ -1202,10 +1196,8 @@
 <url><loc>https://slokas.org/names/rahu-25-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/rajarajeshwari-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/rajarajeshwari-12-names/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/names/rama-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/rama-12-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/rama-16-names/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/ramanujacharya-109-names/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/names/ranganatha-108-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/rudra-11-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/sage-agastya-16-names/</loc><lastmod>2026-12-29</lastmod></url>
@@ -1222,7 +1214,6 @@
 <url><loc>https://slokas.org/names/sathya-sai-baba-108-names/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/names/satyanarayana-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/shani-10-names/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/names/shani-107-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/shani-12-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/shani-16-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/shasta-16-names/</loc><lastmod>2026-12-28</lastmod></url>
@@ -1259,7 +1250,6 @@
 <url><loc>https://slokas.org/names/tulasi-namashtaka-8-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/valli-108-names/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/names/varaha-12-names/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/names/varahi-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/varahi-12-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/varahi-16-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/vasavi-kanyaka-parameshwari-16-names/</loc><lastmod>2026-12-28</lastmod></url>
