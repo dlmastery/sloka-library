@@ -180,3 +180,5 @@ html.still *{animation:none!important}
 #rail summary .rn{font-style:normal;opacity:.72;font-size:14px;font-variant-numeric:tabular-nums}#rail .rgods small{white-space:normal}
 
 .hero .say{container-type:inline-size;min-width:0}.hero h1{font-size:min(clamp(34px,4.6vw,60px),calc(100cqw / var(--w,8) / .65))}
+
+@media(min-width:701px){.doors .wrap{display:grid!important;height:auto!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px}.doors .door{aspect-ratio:4/5;height:auto;min-height:0;flex:none!important;width:auto!important}.doors .door b{font-size:clamp(20px,1.9vw,28px);overflow-wrap:anywhere;line-height:1.12}}
