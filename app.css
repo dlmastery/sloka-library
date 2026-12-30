@@ -175,3 +175,4 @@ html.still *{animation:none!important}
 @media(min-width:900px){.scin:has(.more:not([hidden])){align-items:start}.scin:has(.more:not([hidden])) .shrine{position:sticky;top:calc(var(--hh,90px) + 16px)}}
 /* ---- vastu and jyotisham in the left menu */
 #rv small{display:block;font:14px/1.5 "Noto Sans Telugu",Mandali,sans-serif;opacity:.8}#rv nav a{padding-left:24px!important}.vidya{min-height:70vh}
+@media(min-width:900px){.sc.solo .scin{align-items:start}.sc.solo .shrine{align-self:start;position:sticky;top:calc(var(--hh,90px) + 16px)}}
