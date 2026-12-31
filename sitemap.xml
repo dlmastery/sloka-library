@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://slokas.org/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://slokas.org/names/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/names/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gayatri/</loc><lastmod>2026-12-28</lastmod></url>
@@ -236,7 +236,7 @@
 <url><loc>https://slokas.org/gods/krishna/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/kubera/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/kurma/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://slokas.org/gods/lakshmi/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/gods/lakshmi/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/lalita/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/maheshvari/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gods/mangala/</loc><lastmod>2026-12-29</lastmod></url>
@@ -426,6 +426,7 @@
 <url><loc>https://slokas.org/hymns/harati-dhanvantari-dhanvantari-alankara-dipa/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-dhanvantari-vishnu-nirajanam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-durga-amba-vandanam-jagadamba-vandanam/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-durga-amma-neekide-harati-sri-rajarajeshwari/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-durga-durga-nitya-puja-nirajanam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-durga-sri-chakrapuramandu-sthiramaina-sri-lali/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-durga-sri-durga-nirajanam-nirajanam-sumangalya/</loc><lastmod>2026-12-30</lastmod></url>
@@ -458,18 +459,26 @@
 <url><loc>https://slokas.org/hymns/harati-kali-kali-karpura-dipam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-kali-mangala-harati-he-ganga-parvati/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-kali-vaidika-aratikya-mantra-idam-havih-praja/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-krishna-balakrishna-paramapurusha-parima/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-krishna-ghrita-varti-samayuktam/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-krishna-harati-gaik-numa-ativarukminito/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-krishna-jaya-jagadisha-hare-krishna/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-krishna-jayadeva-jayadeva-vande-gopalam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-krishna-kadali-garbha-sambhutam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-krishna-keshava-yi-harati-gonu/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-krishna-maa-kulamunakiha/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-krishna-madana-gopala-te-mangalam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-kubera-kubera-karpura-nirajana/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-kubera-kubera-mangala-deepa/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-kubera-rajadhirajaya-prasahya-sahine/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-lakshmi-chandradityau-cha-nakshatram/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-lakshmi-etla-ninnettukondunamma/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-lakshmi-harati-meerela-ivvare/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-lakshmi-mangala-harati-neekamma/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-lakshmi-nirajanam-nirajakshi/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-lakshmi-nirajanam-sumangalyam/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-lakshmi-santata-shrir-astu/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-lakshmi-surasura-shiroratna/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-lalita-indradayo-natinatair/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-lalita-shri-chakravasini-shri-tripura-sundari/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-lalita-shri-lalita-nirajanam/</loc><lastmod>2026-12-31</lastmod></url>
@@ -1315,6 +1324,7 @@
 <url><loc>https://slokas.org/names/bhairava-10-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/bhairava-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/bhairava-22-names/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://slokas.org/names/bhavani-108-names/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/names/bhudevi-mother-earth-12-names/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/names/bhuvaneshwari-108-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/brahma-12-names/</loc><lastmod>2026-12-29</lastmod></url>
