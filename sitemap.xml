@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://slokas.org/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/names/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://slokas.org/hymns/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gayatri/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/gods/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/annapurna/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/ayyappa/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/bagala/</loc><lastmod>2026-12-28</lastmod></url>
@@ -217,7 +217,7 @@
 <url><loc>https://slokas.org/gods/dattatreya/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/dhanvantari/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/gods/dhumavati/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://slokas.org/gods/durga/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/gods/durga/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/ganesha/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/ganga/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/garuda/</loc><lastmod>2026-12-30</lastmod></url>
@@ -393,6 +393,7 @@
 <url><loc>https://slokas.org/hymns/harati-dattatreya-sri-dattatreya-mangala-harati/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-durga-amba-vandanam-jagadamba-vandanam/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-durga-durga-nitya-puja-nirajanam/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/hymns/harati-durga-sri-chakrapuramandu-sthiramaina-sri-lali/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-durga-sri-durga-nirajanam-nirajanam-sumangalya/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-ganesha-kadali-garbha-karpura-nirajana/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/hymns/harati-ganesha-karpura-purena-manoharena/</loc><lastmod>2026-12-30</lastmod></url>
@@ -1413,7 +1414,7 @@
 <url><loc>https://slokas.org/names/yama-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/yama-14-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/yamuna-12-names/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://slokas.org/sitemap.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/sitemap.html</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/achyutam-keshavam-satyabhamadhavam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/adideva-namastubhyam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/adveshta-sarva-bhutanam/</loc><lastmod>2026-12-28</lastmod></url>
