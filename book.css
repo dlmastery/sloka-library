@@ -208,3 +208,4 @@ html[data-lang=te] :is(.bjhero,.bjfam,.bjwhy,.bjnum,.bjch) .el,html[data-lang=en
 .walk{margin-top:18px;padding:14px 16px;border-radius:12px;background:#fff8e6;border:1px solid #e3c98f;text-align:left}.walk h3{font-size:17px;margin:0 0 6px;color:#8a1f2b}.walk p{font-size:16px;line-height:1.65;margin:0}
 .big2p{font-size:18px;line-height:1.75}.hq{margin-bottom:16px}.hq h3{color:#8a1f2b}
 .gitems{display:grid;gap:12px;margin-top:10px}.gitems>div{background:#fffaf0;border:1px solid #e6d3ad;border-left:4px solid #c2571a;border-radius:9px;padding:10px 14px}.gitems h3{margin:0 0 3px;font-size:17px}.gitems p{margin:0;font-size:15.5px;line-height:1.6}.gsrc{font-size:13.5px;margin-top:14px}.gsrc a{overflow-wrap:anywhere}.gsa{color:#8a1f2b}
+.hy .spread[data-tab=verses] .vs .pin{justify-content:flex-start;padding-top:30px}
