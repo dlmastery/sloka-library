@@ -83,7 +83,7 @@
       (opt.tabs ? '<nav class="gx-tabs" aria-label="Slideshows">' + opt.tabs.map(t => '<a href="' + t.href + '"' + (t.on ? ' aria-current="page"' : '') + '>' + pair(t.te, t.en) + '</a>').join('') + '</nav>' : '') +
       '<section class="gx-stage" aria-roledescription="carousel">' + backdrop +
       '<div class="gx-rays" aria-hidden="true"></div><div class="gx-floor" aria-hidden="true"></div>' +
-      '<div class="gx-stage-top"><h1>' + copy('title') + '</h1><span class="gx-count gx-numbers"></span></div>' +
+      '<div class="gx-stage-top"><h1>' + (opt.title ? pair(...opt.title) : copy('title')) + '</h1><span class="gx-count gx-numbers"></span></div>' +
       '<div class="gx-deck"><div class="gx-cards"></div></div>' +
       '<div class="gx-details"><div class="gx-realm"></div><div class="gx-name"></div></div>' +
       '<div class="gx-bar">' + ['previous', 'play', 'next', 'shuffle', 'speed', 'music'].map(key => button(key)).join('') +
@@ -323,6 +323,32 @@
       });
     }
 
+    // living pictures: a silent clip plays over its own first frame (user, 1 Jan 2027)
+    function living(item, host) {
+      if (!item.v || !motion || host.querySelector('video')) return;
+      const clip = document.createElement('video');
+      clip.className = 'gx-living';
+      clip.muted = clip.loop = clip.autoplay = clip.playsInline = true;
+      clip.disablePictureInPicture = true;
+      clip.setAttribute('muted', '');
+      clip.setAttribute('playsinline', '');
+      clip.setAttribute('aria-hidden', 'true');
+      clip.tabIndex = -1;
+      clip.addEventListener('playing', () => clip.classList.add('gx-living-on'), {once: true});
+      clip.src = item.v;
+      host.append(clip);
+      clip.play().catch(() => {});
+    }
+
+    function still(host) {
+      host?.querySelectorAll('video').forEach(clip => {
+        clip.pause();
+        clip.removeAttribute('src');
+        clip.load();
+        clip.remove();
+      });
+    }
+
     function createCard(item) {
       const card = document.createElement('button');
       card.type = 'button';
@@ -358,6 +384,7 @@
       }
       for (const [item, card] of cardNodes) {
         if (nearby.has(item)) continue;
+        still(card);
         card.remove();
         cardNodes.delete(item);
       }
@@ -371,6 +398,8 @@
         card.dataset.gxPosition = shift;
         if (shift === 0) card.setAttribute('aria-current', 'true');
         else card.removeAttribute('aria-current');
+        if (shift === 0 && !showing) living(item, card.firstElementChild);
+        else still(card);
       }
       $('.gx-name').innerHTML = current ? name(current) : '';
       $('.gx-realm').innerHTML = current && realms[current.r] ? name(realms[current.r]) : '';
@@ -379,7 +408,7 @@
       prayer.hidden = !current?.h;
       if (current?.h) prayer.setAttribute('href', current.h);
       save.hidden = !current;
-      if (current) save.href = path(current);
+      if (current) save.href = current.v || path(current);
       if (!current) return;
       room(buffers[0], current);
     }
@@ -534,7 +563,10 @@
         clearTimeout(transitionTimer);
         resetZoom();
         const exiting = film.lastElementChild;
-        while (film.childElementCount > 1) film.firstElementChild.remove();
+        while (film.childElementCount > 1) {
+          still(film.firstElementChild);
+          film.firstElementChild.remove();
+        }
         const slide = document.createElement('div');
         slide.className = 'gx-slide';
         slide.style.setProperty('--gx-face', face(item) + '%');
@@ -576,13 +608,15 @@
           }
         }
         openingRect = null;
-        camera(slide, painting, item, variant);
+        if (item.v) living(item, slide);
+        else camera(slide, painting, item, variant);
         if (exiting) {
           exiting.camera?.pause();
           exiting.classList.add('gx-slide-out');
         }
         transitionTimer = setTimeout(() => {
           if (!alive() || !slide.isConnected) return;
+          still(exiting);
           exiting?.remove();
           slide.querySelector('.gx-veil')?.remove();
           delete slide.dataset.gxTransition;
