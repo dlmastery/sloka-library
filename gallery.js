@@ -57,7 +57,7 @@
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const face = item => Number.isFinite(Number(item.f)) && item.f !== '' && item.f != null
     ? clamp(Number(item.f), 0, 100) : 34;
-  const path = (item, small = false) => 'pics/' + (small ? 's/' : '') + encodeURIComponent(item.k) + '.jpg';
+  const path = (item, small = false) => (item.base || 'pics/') + (small ? 's/' : '') + encodeURIComponent(item.k) + '.jpg';
   const wrap = (index, length) => (index % length + length) % length;
   const normalized = value => String(value || '').normalize('NFKC').toLocaleLowerCase()
     .replace(/[\u200b-\u200d\ufeff]/g, '').trim();
@@ -78,7 +78,9 @@
   function page(host, items, opt = {}) {
     const root = document.createElement('div');
     root.className = 'gx-root';
+    const where = opt.route || 'photos';
     root.innerHTML =
+      (opt.tabs ? '<nav class="gx-tabs" aria-label="Slideshows">' + opt.tabs.map(t => '<a href="' + t.href + '"' + (t.on ? ' aria-current="page"' : '') + '>' + pair(t.te, t.en) + '</a>').join('') + '</nav>' : '') +
       '<section class="gx-stage" aria-roledescription="carousel">' + backdrop +
       '<div class="gx-rays" aria-hidden="true"></div><div class="gx-floor" aria-hidden="true"></div>' +
       '<div class="gx-stage-top"><h1>' + copy('title') + '</h1><span class="gx-count gx-numbers"></span></div>' +
@@ -94,7 +96,7 @@
       copy('search') + '</span></label></div><div class="gx-filters"></div>' +
       '<div class="gx-grid"></div><div class="gx-empty" hidden><p>' + copy('empty') + '</p>' +
       '<button class="gx-chip" type="button" data-gx-action="reset">' + copy('reset') + '</button></div>' +
-      '<p class="gx-credit">' + copy('credit') + '</p></section>' +
+      '<p class="gx-credit">' + (opt.credit ? pair(...opt.credit) : copy('credit')) + '</p></section>' +
       '<div class="gx-live gx-sr" aria-live="polite" aria-atomic="true"></div>' +
       '<div class="gx-cinema" role="dialog" aria-modal="true" tabindex="-1" hidden>' + backdrop +
       '<div class="gx-screen"><div class="gx-film"></div></div><div class="gx-cinema-caption"></div>' +
@@ -388,7 +390,7 @@
       current = item;
       elapsed = 0;
       if (visitor) {
-        const hash = '#/photos/' + encodeURIComponent(item.k);
+        const hash = '#/' + where + '/' + encodeURIComponent(item.k);
         if (location.hash !== hash) history.replaceState(null, '', hash);
         const announcement = showing ? $('.gx-cinema-live') : live;
         announcement.innerHTML = name(item);
@@ -706,7 +708,7 @@
     async function share() {
       const item = current;
       if (!item) return;
-      const url = location.origin + '/#/photos/' + encodeURIComponent(item.k);
+      const url = location.origin + '/#/' + where + '/' + encodeURIComponent(item.k);
       if (navigator.share) {
         try {
           await navigator.share({title: localized(item.te || item.en, item.en || item.te), url});

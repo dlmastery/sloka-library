@@ -812,3 +812,6 @@ html:has(.gx-root.gx-modal) { overflow: hidden; }
   .gx-filters > * { flex: none; }
   .gx-grid { gap: .7rem; }
 }
+
+/* two slide shows: one painting of each god, and many forms of each god (1 Jan 2027) */
+.gx-tabs{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 14px;background:#1c070c}.gx-tabs a{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:4px 18px;border:1px solid rgba(255,225,160,.5);border-radius:6px;color:#ffe9bf;text-decoration:none;background:rgba(40,8,14,.5)}.gx-tabs a[aria-current]{background:#ffe1a0;color:#3a0c12;border-color:#ffe1a0;font-weight:700}.gx-tabs a:hover{border-color:#ffe1a0}.gx-tabs a:focus-visible{outline:3px solid #fff;outline-offset:2px}
