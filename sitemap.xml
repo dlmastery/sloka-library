@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://slokas.org/</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://slokas.org/names/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/names/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gayatri/</loc><lastmod>2026-12-28</lastmod></url>
@@ -195,14 +195,14 @@
 <url><loc>https://slokas.org/gayatri/yama-gayatri-mantra/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gayatri/yamuna-gayatri-mantra/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gayatri/yogishvara-datta-gayatri-mantra/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/adi-shesha/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/gods/agni/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/gods/adi-shesha/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/agni/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/annapurna/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/ayyappa/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/bagalamukhi/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/bala-krishna/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/bala/</loc><lastmod>2026-12-31</lastmod></url>
-<url><loc>https://slokas.org/gods/bhagavad-gita/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/gods/bhagavad-gita/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/bhairava/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/bhairavi/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/bhudevi/</loc><lastmod>2026-12-31</lastmod></url>
@@ -211,7 +211,7 @@
 <url><loc>https://slokas.org/gods/brahmi/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/brihaspati/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/budha/</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://slokas.org/gods/chandra/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/gods/chandra/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/chinnamasta/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/dakshinamurti/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/dattatreya/</loc><lastmod>2026-12-31</lastmod></url>
@@ -266,7 +266,7 @@
 <url><loc>https://slokas.org/gods/shiva-and-parvati/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/shiva/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/shukra/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/shyamala/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/gods/shyamala/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/sita/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/subrahmanya/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/sudarshana/</loc><lastmod>2027-01-01</lastmod></url>
@@ -1881,7 +1881,7 @@
 <url><loc>https://slokas.org/names/kubera-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/kurma-7-names/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/names/kushmanda-navadurga-12-names/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/names/lakshmi-108-names/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/names/lakshmi-108-names-2/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/names/lakshmi-12-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/lakshmi-16-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/lakshmi-18-names/</loc><lastmod>2026-12-28</lastmod></url>
@@ -1945,6 +1945,7 @@
 <url><loc>https://slokas.org/names/sapta-rishi-7-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/sapta-rishis-7-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/saraswati-1008-names/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/names/saraswati-108-names/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/names/saraswati-12-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/saraswati-16-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/saraswati-18-names/</loc><lastmod>2026-12-28</lastmod></url>
@@ -2034,7 +2035,10 @@
 <url><loc>https://slokas.org/names/yamuna-12-names/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/sitemap.html</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/achyutam-keshavam-satyabhamadhavam/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/achyutananta-govinda/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/adau-pandava-dhartarashtra/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/adideva-namastubhyam/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/adityaya-cha-somaya/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/adveshta-sarva-bhutanam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/agajanana-padmarkam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/agastyam-vainateyam-cha/</loc><lastmod>2027-01-01</lastmod></url>
@@ -2048,6 +2052,7 @@
 <url><loc>https://slokas.org/slokas/akhanda-mandalakaram/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/akrodhena-jayet-krodham/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/alodya-sarva-shastrani/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/amba-tvaddarshanat-mukti/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/ananyash-chintayanto-mam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/angam-hareh/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/angikam-bhuvanam-yasya/</loc><lastmod>2026-12-28</lastmod></url>
@@ -2063,6 +2068,7 @@
 <url><loc>https://slokas.org/slokas/artanam-artihantaram/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/arunam-karuna-tarangitakshim/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/asamshayam-mahabaho/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/asato-ma-sadgamaya/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/ashvatthama-balir-vyaso/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/asita-giri-samam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/atasi-pushpa-sankasham/</loc><lastmod>2026-12-28</lastmod></url>
@@ -2078,8 +2084,10 @@
 <url><loc>https://slokas.org/slokas/bhutanatha-sadananda/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/brahma-murari-suprabhatam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/brahma-svarupam-udaye/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/slokas/brahmanam-shankaram-vishnum/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/brahmanandam-paramasukhadam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/brahmarpanam/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/slokas/buddham-sharanam-gachchami/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/buddhir-balam-yasho-dhairyam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/chandrashekhara-ashtakam-ratnasanu/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/chidambareshvara-stotram/</loc><lastmod>2027-01-01</lastmod></url>
@@ -2091,12 +2099,14 @@
 <url><loc>https://slokas.org/slokas/devi-sureshvari-bhagavati-gange/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/dhyanamulam-guror-murtih/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/dhyayed-ajanu-bahum/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/slokas/dipam-jyotih-parambrahma/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/durge-smrita-harasi-bhitim/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/ekadantam-mahakayam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/ekashloki-bhagavatam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/ekashloki-ramayanam/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/gajananam-bhutaganadi-sevitam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/ganesha-bhujangam-verse-1/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/ganga-gangeti-yo-bruyat/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/gange-cha-yamune-chaiva/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/geyam-gita-nama-sahasram/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/girdevateti-garudadhvaja/</loc><lastmod>2027-01-01</lastmod></url>
@@ -2117,10 +2127,12 @@
 <url><loc>https://slokas.org/slokas/jihve-kirtaya-keshavam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/jnanananda-mayam-devam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/kadachit-kalindi-tata/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/slokas/kale-varshatu-parjanyah/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/kara-charana-kritam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/karagre-vasate-lakshmi/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/kararavindena/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/karmanye-vadhikaraste/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/karpanya-doshopahata-svabhavah/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/karpura-gauram/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/kasturi-tilakam/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/katakshe-dayardram/</loc><lastmod>2027-01-01</lastmod></url>
@@ -2128,6 +2140,7 @@
 <url><loc>https://slokas.org/slokas/keyurani-na-bhushayanti/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/krishna-tvadiya-pada-pankaja/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/krishnaya-vasudevaya/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/kshirasagara-sampanna/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/kujantam-rama-rameti/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/kunkumankita-varnaya/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/lakshmi-dhyanam-ya-sa-padmasanastha/</loc><lastmod>2026-12-30</lastmod></url>
@@ -2137,6 +2150,7 @@
 <url><loc>https://slokas.org/slokas/lokaviram-mahapujyam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/mahayoga-pithe/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/maheshan-naparo-devo/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/mandaramule-madanabhiramam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/mangalam-bhagavan-vishnu/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/manikya-veenam-upalalayantim/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/manmana-bhava-madbhakto/</loc><lastmod>2026-12-28</lastmod></url>
@@ -2161,10 +2175,13 @@
 <url><loc>https://slokas.org/slokas/namami-dhanvantarim/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/namami-narayana-pada-pankajam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/namamishvaram-sachchidananda-rupam/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/namaste-deva-devesha/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/namaste-garudarudhe/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/namaste-sharade-devi/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/namaste-sharanye-shive/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/namaste-yajnabhoktre-cha/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/namastestu-mahamaye/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/namastulasi-kalyani/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/namo-brahmanya-devaya/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/namo-devyai-mahadevyai/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/namostu-ramaya-salakshmanaya/</loc><lastmod>2026-12-28</lastmod></url>
@@ -2172,6 +2189,7 @@
 <url><loc>https://slokas.org/slokas/nilambuja-shyamala/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/nrittavasane-nataraja-rajo/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/om-namah-pranavarthaya/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/omkara-panjara-shukim/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/padmasana-sthite-devi/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/paritranaya-sadhunam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/paropakaraya-phalanti-vrikshah/</loc><lastmod>2026-12-28</lastmod></url>
@@ -2196,14 +2214,17 @@
 <url><loc>https://slokas.org/slokas/sarva-dharman-parityajya/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/sarva-mangala-mangalye/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/sarve-bhavantu-sukhinah/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/sarvesham-svastir-bhavatu/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/sashankha-chakram/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/satsangatve-nissangatvam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/satyam-bruyat-priyam-bruyat/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/shadananam-chandana-lepitangam/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/shadananam-kunkuma-raktavarnam/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/shaktihastam-virupaksham/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/shami-shamayate-papam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/shantakaram-bhujagashayanam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/sharanagata-dinarta/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/sharire-jarjaribhute/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/sheetala-devi-vandeham-shitalam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/shiva-mahimna-stotram-trayi-sankhyam/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/slokas/shivah-shaktya-yukto/</loc><lastmod>2027-01-01</lastmod></url>
@@ -2222,14 +2243,17 @@
 <url><loc>https://slokas.org/slokas/somanatha-jyotirlinga-stotram/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/sri-rama-rama-rameti/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/sri-ramachandra-charanau/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://slokas.org/slokas/sri-ramachandra-shritaparijatah/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/sri-shesha-shaila-garudachala/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/srimat-payonidhi-niketana/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/subrahmanya-pancharatnam-verse-2/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/slokas/svasti-prajabhyah-paripalayantam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/tapta-kanchana-gaurangi/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/tatid-vasasam-nila-megha/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/tikshnadamshtra-mahakaya/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/tridalam-trigunakaram/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/tulasi-shri-sakhi-shubhe/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/tulasyamrita-janmasi/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/tvadiyam-vastu-govinda/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/tvameva-mata/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/uddhared-atmanatmanam/</loc><lastmod>2026-12-28</lastmod></url>
@@ -2267,6 +2291,7 @@
 <url><loc>https://slokas.org/slokas/yad-yad-acharati-shreshthah/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/yada-yada-hi-dharmasya/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/yadakshara-pada-bhrashtam/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/slokas/yah-shivo-nama-rupabhyam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/yani-kani-cha-papani/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/slokas/yanmule-sarva-tirthani/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/yasya-smarana-matrena/</loc><lastmod>2027-01-01</lastmod></url>
