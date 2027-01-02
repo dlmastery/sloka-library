@@ -205,12 +205,13 @@ function moolaBook(main,k,d,trail,at){const id='moola-'+k,v={i:d.pic,t:d.title_e
  spread('intro',`${H2('పరిచయం','Welcome')}${para(d.intro_te,d.intro_en)}`,`${H2('ఒక్క చూపులో','At a glance')}<div class="bjg">${L[0].map(btn).join('')}</div>`,{id:'intro'}),
  ...(L[1].length?[spread('intro',`<div class="bjg">${L[1].map(btn).join('')}</div><p class="bjk">${['all','guru','ask'].filter(w=>C.some(m=>(WHO[m.who]?m.who:'ask')===w)).map(w=>`<span><i class="dot w-${w}"></i>${bi(WHO[w][0],WHO[w][1])}</span>`).join('')}</p>`,paint(),{rc:'plate'})]:[]),
  spread('how',`${H2('ఇంట్లో ఎలా మొదలుపెట్టాలి','How to begin at home')}${steps(d.prepare_te,d.prepare_en)}`,`${H2('లెక్క ఎలా','How to count')}${para(d.count_te,d.count_en)}`,{id:'how'}),
+ ...gainSpread(d.bn),
  ...C.flatMap(one),
  spread('nyasa',`${H2('ఋషి, ఛందస్సు, న్యాసం','Rishi, metre and nyasa')}${para(d.nyasa_te,d.nyasa_en)}`,`${H2('జాగ్రత్తలు','Take care')}${para(d.care_te,d.care_en)}`,{id:'nyasa'}),
  spread('story',`${H2('కథ','The story')}${para(d.story_te,d.story_en)}`,`${qa('పిల్లలకు','For children',d.children_te,d.children_en)}<div class="tpage">${em('lamp')}<blockquote>${bi(d.reflect_te,d.reflect_en)}</blockquote>${ORN}</div>`,{id:'story'}),
  spread('ask',H2('ప్రశ్నలు, జవాబులు','Questions and answers')+QH[0].join(''),QH[1].join(''),{id:'ask'}),
  ...practise({trace:TR0(C),v,lines:null}),last(v,'')];
- main.innerHTML=desk(v,[['open','ముఖచిత్రం','Cover'],['intro','పరిచయం','Welcome'],['how','ఎలా','How'],['mantras','మంత్రాలు','Mantras'],['nyasa','న్యాసం','Nyasa'],['story','కథ','Story'],['ask','ప్రశ్నలు','Questions'],['practise','సాధన','Practise']],S);
+ main.innerHTML=desk(v,[['open','ముఖచిత్రం','Cover'],['intro','పరిచయం','Welcome'],['how','ఎలా','How'],...(d.bn?[['gain','ఫలితాలు','Benefits']]:[]),['mantras','మంత్రాలు','Mantras'],['nyasa','న్యాసం','Nyasa'],['story','కథ','Story'],['ask','ప్రశ్నలు','Questions'],['practise','సాధన','Practise']],S);
  const root=main.querySelector('.bx'),nav=wire(root,v);root.classList.add('mm');root.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)nav.show(nav.find(+b.dataset.m))});if(at!==undefined)nav.show(nav.find(+at),{quick:1,still:1});
  practice(root,{id,names:null,snd:null,quiz:C.flatMap(m=>m.words).filter(w=>w[0].length>2&&w[2].length<60).map(w=>[w[0],w[1],w[2]]),trace:TR0(C)});if(trail)main.insertAdjacentHTML('afterbegin',trail)}
 const TR0=C=>{const a=[...new Set(C.flatMap(m=>m.words.map(w=>w[0].replace(/[।॥]/g,''))))].filter(x=>x.length>1&&x.length<13).slice(0,10);return a.length?a:['ॐ']};
