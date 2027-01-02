@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://slokas.org/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/names/</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://slokas.org/hymns/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/hymns/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/slokas/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gayatri/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/annapurna/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/ayyappa/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/beeja-mantras/bagala/</loc><lastmod>2026-12-28</lastmod></url>
@@ -200,13 +200,13 @@
 <url><loc>https://slokas.org/gods/annapurna/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/ayyappa/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/bagalamukhi/</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://slokas.org/gods/bala-krishna/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/bala-krishna/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/bala/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/bhagavad-gita/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/bhairava/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/bhairavi/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/bhudevi/</loc><lastmod>2026-12-31</lastmod></url>
-<url><loc>https://slokas.org/gods/bhuvaneshwari/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/bhuvaneshwari/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/brahma/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/brahmi/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/brihaspati/</loc><lastmod>2026-12-30</lastmod></url>
@@ -244,7 +244,7 @@
 <url><loc>https://slokas.org/gods/meenakshi/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/nagaraja/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/nandi/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://slokas.org/gods/narasimha/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/narasimha/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/narmada/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/nataraja/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/navagraha/</loc><lastmod>2027-01-01</lastmod></url>
@@ -280,7 +280,7 @@
 <url><loc>https://slokas.org/gods/varahi/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/vasavi/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/gods/vayu/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://slokas.org/gods/venkateswara/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/venkateswara/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/virabhadra/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/vishnu/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/yama/</loc><lastmod>2026-12-31</lastmod></url>
@@ -1102,6 +1102,7 @@
 <url><loc>https://slokas.org/hymns/rt-ganesa-mangalashtakam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-ganesa-swapa-geetham/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-ganesha-mala-manthra/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/hymns/rt-gayatri-ashtakam/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-geethi-poorva-ganapathi-stotram/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-ghora-kashtodhra-storam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-godavari-ashtakam/</loc><lastmod>2026-12-31</lastmod></url>
@@ -1312,6 +1313,7 @@
 <url><loc>https://slokas.org/hymns/rt-sri-jyeshta-lakshmi-stotram/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-sri-kalanthakashtakam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-sri-kamalambika-ashtakam/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://slokas.org/hymns/rt-sri-kamashikashtakam/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-sri-kanchi-kamakoti-ashta-aiswarya-sidhi-manthram/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-sri-kanchi-paramacharya-padhuka-panchakam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/rt-sri-kanthimathi-easwariya-a/</loc><lastmod>2026-12-31</lastmod></url>
@@ -1444,6 +1446,8 @@
 <url><loc>https://slokas.org/hymns/sg-marugelara/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/sg-medha-dakshinamurti-stotram/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/sg-moosina-muthyalake/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/hymns/sg-muddugare-yashoda/</loc><lastmod>2027-01-02</lastmod></url>
+<url><loc>https://slokas.org/hymns/sg-okapari-kokapari-oyyaramai/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/sg-parvati-panchakam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/sg-podagantimayya/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/sg-radha-kripa-kataksha-stotram/</loc><lastmod>2027-01-01</lastmod></url>
@@ -2102,7 +2106,7 @@
 <url><loc>https://slokas.org/names/yama-12-names/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://slokas.org/names/yama-14-names/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/names/yamuna-12-names/</loc><lastmod>2026-12-31</lastmod></url>
-<url><loc>https://slokas.org/sitemap.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/sitemap.html</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/slokas/achyutam-keshavam-satyabhamadhavam/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://slokas.org/slokas/achyutananta-govinda/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/slokas/adau-pandava-dhartarashtra/</loc><lastmod>2027-01-01</lastmod></url>
