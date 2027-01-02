@@ -210,11 +210,11 @@
 <url><loc>https://slokas.org/gods/brahma/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/brahmi/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/brihaspati/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://slokas.org/gods/budha/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/budha/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/chandra/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/chinnamasta/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/dakshinamurti/</loc><lastmod>2027-01-02</lastmod></url>
-<url><loc>https://slokas.org/gods/dattatreya/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/gods/dattatreya/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/dhanvantari/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/dhumavati/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://slokas.org/gods/durga/</loc><lastmod>2027-01-02</lastmod></url>
@@ -264,8 +264,8 @@
 <url><loc>https://slokas.org/gods/shani/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/sharabha/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/gods/shiva-and-parvati/</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://slokas.org/gods/shiva/</loc><lastmod>2027-01-01</lastmod></url>
-<url><loc>https://slokas.org/gods/shukra/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://slokas.org/gods/shiva/</loc><lastmod>2027-01-02</lastmod></url>
+<url><loc>https://slokas.org/gods/shukra/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/gods/shyamala/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/sita/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/gods/subrahmanya/</loc><lastmod>2027-01-01</lastmod></url>
@@ -970,12 +970,15 @@
 <url><loc>https://slokas.org/hymns/rm-devi-kavacham-ii/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-devi-khadgamala-stotram/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-guru-paduka-stotram/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/hymns/rm-maha-mrithyunjaya-kavacham/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-maha-mrutyunjaya-stotram/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-mahalakshmi-kavacham-ii/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-mangala-kavacham/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-navagraha-stuthi/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-rahu-kavacham/</loc><lastmod>2027-01-02</lastmod></url>
+<url><loc>https://slokas.org/hymns/rm-shukra-kavacham/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-sidha-kunjika-stotram/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/hymns/rm-sri-budha-kavacha/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-sri-lakshmi-namavali-stot/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-sri-suktham/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/rm-thulasi-das-rudrashtakam/</loc><lastmod>2027-01-01</lastmod></url>
@@ -1517,6 +1520,7 @@
 <url><loc>https://slokas.org/hymns/sn-sri-bagalamukhi-ashtottara-shatanama-stotram-1-rudrayamale/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/sn-sri-bhairava-tandava-stotram/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/sn-sri-datta-paduka-ashtakam/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/hymns/sn-sri-dattatreya-chinmaya-ashtakam/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/sn-sri-hanumad-ashtakam/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/sn-sri-kamakhya-stotram/</loc><lastmod>2027-01-01</lastmod></url>
 <url><loc>https://slokas.org/hymns/sn-sri-mathangi-stotram/</loc><lastmod>2027-01-01</lastmod></url>
@@ -1794,6 +1798,7 @@
 <url><loc>https://slokas.org/hymns/sri-lalita-mula-mantra-kavacham/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/sri-mahapradosha-vratam/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/sri-panchamukha-hanumat-kavacham-garuda-opening/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://slokas.org/hymns/sri-pratyangira-kavacham-3-trailokyavijayam/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://slokas.org/hymns/sri-radha-kavacham-of-the-narada-pancharatra/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/sri-ramanavami-puja/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://slokas.org/hymns/sri-sarasvati-puja/</loc><lastmod>2026-12-31</lastmod></url>
